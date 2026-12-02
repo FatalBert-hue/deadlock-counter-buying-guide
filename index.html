@@ -217,7 +217,7 @@
     <h1>Deadlock <span class="accent">Counter Buying</span> Guide</h1>
     <p class="lede">Pick the enemy hero and their items, pick yours, and get the counter-buy the pros would buy.</p>
     <div class="patchline">
-      <span>Patch <b>Minor Update 11-26-2026</b></span>
+      <span>Patch <b>Minor Update 11-30-2026</b></span>
       <span><b>44</b> heroes</span>
       <span><b>156</b> items</span>
       <span>Pro rules <b>validated 20 Nov 2026</b></span>
@@ -362,8 +362,9 @@
     Hero portraits and item icons from the <a href="https://deadlock.wiki/Item" target="_blank" rel="noopener">Deadlock Wiki</a>. Valve patches land roughly every five days — re-check before a ranked session.
     <details>
       <summary>About the pro rules, sources &amp; patch notes</summary>
-      <p><b>Patch currency — verified 26 Nov 2026:</b> Minor Update 11-26-2026 (Valve, posted 26 Nov 2026) is the live balance patch, confirmed across the official patch notes, the Deadlock Wiki and the dev tracker. Roster verified at 44 heroes — Mina is a hero; Nurse Harrow is the newest; no 45th hero announced.</p>
+      <p><b>Patch currency — verified 1 Dec 2026:</b> Minor Update 11-30-2026 (Valve, posted 30 Nov 2026) is the live balance patch, confirmed across the official patch notes, the Deadlock Wiki and the dev tracker. Roster verified at 44 heroes — Mina is a hero; Nurse Harrow is the newest; no 45th hero announced.</p>
       <p><b>What 26 Nov changed system-wide:</b> base health −8% (moved into boons, so heroes are squishier early), bullet damage growth +5% per boon for most heroes, first kill 125 → 175 souls, comeback souls cut and redirected to the poorest teammates, and damage amps/penalties (Rebuttal, Inhibitor, Cheat Death, Curse, Eldritch Shot) now apply to all damage types — those counters are stronger than this guide previously rated them.</p>
+      <p><b>What 27–30 Nov changed system-wide:</b> base health +25 for all heroes and base gun damage +4% for 33 of 44 heroes (partly walking back the 26 Nov −8% health cut), Ranked hero unlock 35 → 30 points, objective bounty share 25% → 40%, troopers hit objectives up to 25% harder after 10 minutes, Haunts pay more (medium Haunts 71 → 85 souls) and crates respawn faster (165s). The Mid-Boss roar threshold now depends on the net-worth lead (10% behind, 30% even, 60% ahead) while the Rejuvenator crystal drops after a flat 6.5s, and the trailing team no longer gains resists from the Unstable Rift.</p>
       <p><b>Where the pro rules come from:</b> the <a href="https://deadlockhandbook.com/items/counter-building/" target="_blank" rel="noopener">Deadlock Handbook counter-building cheat sheet</a> (match data since 5 Nov 2026); <a href="https://deadlockitembuilder.com/counter-item-helper" target="_blank" rel="noopener">Deadlock Item Builder's per-hero counter pages</a> (17 read in full, stats refreshed 11–20 Nov 2026); <a href="https://guides-factory.com/guides/deadlock-counter-items-guide" target="_blank" rel="noopener">Guides-Factory's counter-items guide</a>; <a href="https://denypick.com/counter-items/healing/" target="_blank" rel="noopener">DenyPick</a>; Valve's <a href="https://allpatchnotes.com/g/deadlock/minor-update-11-26-2026" target="_blank" rel="noopener">11-26-2026 patch notes</a>; and two older per-hero lists kept only where corroborated and capped at Thin confidence — <a href="https://esportsinsider.com/deadlock-guide-to-counter-every-hero" target="_blank" rel="noopener">Esports Insider (Jul 2025)</a> and <a href="https://www.followchain.org/counter-each-hero-deadlock/" target="_blank" rel="noopener">Poketape (Oct 2024)</a>, with item names translated to current ones. deadlock.coach was checked and carries no counter-buy content, so nothing here cites it. “Pro” here means high-MMR / guide-author consensus — no source named an individual pro player behind a rule (the closest named creator is Ansonex's counter-items video, via Guides-Factory).</p>
       <p><b>Confidence:</b> Strong = 2+ independent current sources agree. Moderate = 1 current source plus principle corroboration, or 2 older sources. Thin = a single older source — Infernus, Viscous and Yamato lean on these most; verify in game.</p>
       <p><b>Caveats carried from the validation sweep:</b> no reveal/true-sight counter-buy item exists in any source searched — stealth has no item answer here, and none was invented. Toxic Bullets' healing cut is disputed between current sources (−35% vs −40%) and Decay's too (−50% vs −55%) — check the live shop tooltip before quoting a number. Healbane stacking is settled by Valve: 2 stacks ≈54.7%, 4 stacks ≈72% after 4 Nov. Anti-heal does not shrink barriers (Plot Armor, Royal Pestments) and does not prevent Victor's revive. Dispel Magic does NOT remove Pocket's Affliction — Divine Barrier is the only cleanse that does. A few item categories (Tankbuster, Escalating Exposure, Focus Lens) weren't re-confirmed in current sources; their costs and tiers were.</p>
@@ -374,12 +375,12 @@
 
 <script>
 "use strict";
-/* ============ DATA — current to Minor Update 11-26-2026 ============ */
+/* ============ DATA — current to Minor Update 11-30-2026 ============ */
 /* tags: heal gun spirit cc air stealth channel mobile tank burst dot sniper melee teamheal */
 var HEROES = [
   ["Abrams","Brawler","Frontliner",["tank","heal","melee","cc"],"Siphon Life drains HP from everyone nearby — he wins long brawls by out-healing your damage."],
-  ["Apollo","Assassin","Off carry",["gun","mobile","burst"],"Riposte no longer triggers off bullets — it reflects them; only abilities and items trigger it. Pommel Hit no longer disarms — it knocks you up, slows you 50% and blocks stamina for 2s."],
-  ["Baba","Mystic","Frontliner",["spirit","tank"],"S-tier frontliner. Baba's Brew cycles barrier, silence and burn; Threadsap now lasts 10s (was 16s) and her Spirit Resist scaling was cut again on 26 Nov. Feed The Birds hits harder (max damage 650) but Indomitable now blocks the pigeon."],
+  ["Apollo","Assassin","Off carry",["gun","mobile","burst"],"Riposte no longer triggers off bullets — it reflects them; abilities, items and melee hits trigger it (20s cooldown). Pommel Hit no longer disarms — it knocks you up, slows you 50% and blocks stamina for 2s."],
+  ["Baba","Mystic","Frontliner",["spirit","tank"],"S-tier frontliner. Baba's Brew cycles barrier, silence and burn; Threadsap lasts 10s and her Spirit Resist scaling was cut on 26 Nov — but she has been buffed twice since: bullet resist −7% → −4%, Threadsap 26s cooldown with 18 + 0.3 spirit damage per bullet, Granny Long Legs 30s cooldown, Feed The Birds T1 range +5m, Granny light melee now deals spirit damage and she can melee while casting Feed The Birds. Indomitable still blocks the pigeon."],
   ["Bebop","Brawler","Initiator",["cc","channel"],"One Grapple Arm hook makes it a 5v6. His Hyper Beam is a channel — it can be interrupted."],
   ["Billy","Brawler","Frontliner",["cc","melee","tank"],"Chain Gang drags you into a brawl on his terms. Complexity-3 chaos pick who disrupts grouped teams."],
   ["Calico","Assassin","Off carry",["gun","burst","mobile"],"Burst assassin with a cat companion (Ava) amplifying her damage. Squishy if you survive the first combo."],
@@ -394,7 +395,7 @@ var HEROES = [
   ["Holliday","Marksman","Initiator",["cc","gun","burst"],"Catch-and-burst initiator with drone utility. Demanding kit, but a landed catch usually means a kill."],
   ["Infernus","Mystic","Carry",["spirit","dot","heal"],"Afterburn burns you over time and Napalm's T2 lifesteal (20% since 30 Oct) keeps him alive while he dives. Concussive Combustion stuns after a 3.25s delay."],
   ["Ivy","Flex","Hybrid",["teamheal","air","cc"],"Kudzu Connection tethers an ally; Air Drop flies a teammate in — or drops a Stone Form on your head. Saves and engages from the sky."],
-  ["Kelvin","Flex","Support",["teamheal","cc","spirit"],"Frozen Shelter domes his whole team. Top-tier support win rate in Nov 2026 — fights inside his dome are fights on his terms."],
+  ["Kelvin","Flex","Support",["teamheal","cc","spirit"],"Frozen Shelter domes his whole team. Top-tier support win rate in Nov 2026 — fights inside his dome are fights on his terms. Arctic Beam now ramps from 25% to full damage and slows over its first 2.5s, so the beam is weaker on first contact than it used to be."],
   ["Lady Geist","Mystic","Carry",["spirit","heal","burst"],"56.5% win rate, #2 in Nov 2026 (+2.4 pts after the 4 Nov patch). Life Drain tethers and heals her for 100% of the damage; Soul Exchange swaps her health with yours."],
   ["Lash","Assassin","Off carry",["air","cc","mobile","burst"],"Death Slam comes from directly above. Aerial engage you often don't see until you're already displaced."],
   ["McGinnis","Mystic","Hybrid",["spirit","teamheal","channel"],"Mini Turrets aim for her (65% damage vs troopers since 30 Oct), Medicinal Specter heals, and Heavy Barrage is an 8-second homing rocket channel. Very slow, very immobile."],
@@ -418,8 +419,8 @@ var HEROES = [
   ["Violet","Mystic","Off carry",["spirit","cc","mobile"],"Living Ink paints walls that block heroes and projectiles; Abstract Landscape silences anyone who leaves the ring. Huge late scaling, highest skill ceiling of the October heroes."],
   ["Viscous","Brawler","Hybrid",["cc","teamheal","tank"],"The Cube encases an ally or enemy — saving his carry or removing yours. Goo bounce disrupts grouped teams."],
   ["Vyper","Assassin","Off carry",["gun","mobile","dot"],"Rapid-fire poison assassin who slides through fights. Mobile burst, but squishy when pinned down."],
-  ["Warden","Brawler","Carry",["gun","cc","burst"],"Duellist carry who wants to end in 20–30 min (53.6% win rate there, 48.6% in 40+ min games). Alchemical Flask binds, Last Stand cleanses — don't let him reach his ~22 min Mercurial Magnum spike comfortably."],
-  ["Wraith","Marksman","Carry",["gun","burst","cc"],"S-tier duellist. Card Trick homing cards, a teleport with a bullet shield, and Telekinesis lifts one target for a stun — she isolates and deletes one person, then leaves."],
+  ["Warden","Brawler","Carry",["gun","cc","burst"],"Duellist carry who wants to end in 20–30 min (53.6% win rate there, 48.6% in 40+ min games). Alchemical Flask binds, Last Stand cleanses — don't let him reach his ~22 min Mercurial Magnum spike comfortably. Last Stand was trimmed on 29 Nov (lifesteal 90% → 70%, range 12m → 11m, DPS 70 → 65), so he is easier to finish inside it than the 26 Nov buff suggested."],
+  ["Wraith","Marksman","Carry",["gun","burst","cc"],"S-tier duellist. Card Trick homing cards, a teleport with a bullet shield, and Telekinesis lifts one target for a stun — she isolates and deletes one person, then leaves. Card Trick T3 now also builds cards 8% faster."],
   ["Yamato","Assassin","Off carry",["melee","mobile","heal","burst"],"Relentless pursuer with self-heal. Flying Slash range was cut to 23m on 30 Oct — she has to commit further to reach you now."]
 ];
 /* threat tags on items: heal gun spirit tank mobility stealth antiheal cc channel */

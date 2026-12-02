@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "patch": "Minor Update 11-26-2026",
-  "patchPosted": "2026-11-26",
-  "source": "Deadlock Counter Buying Guide web guide v0.8 (extracted 2026-11-26)",
+  "patch": "Minor Update 11-30-2026",
+  "patchPosted": "2026-11-30",
+  "source": "Deadlock Counter Buying Guide web guide v0.9 (extracted 2026-12-01)",
   "heroes": [
     {
       "name": "Abrams",
@@ -71,7 +71,7 @@
         "mobile",
         "burst"
       ],
-      "note": "Riposte no longer triggers off bullets — it reflects them; only abilities and items trigger it. Pommel Hit no longer disarms — it knocks you up, slows you 50% and blocks stamina for 2s.",
+      "note": "Riposte no longer triggers off bullets — it reflects them; abilities, items and melee hits trigger it (20s cooldown). Pommel Hit no longer disarms — it knocks you up, slows you 50% and blocks stamina for 2s.",
       "abilities": [
         {
           "desc": "Draw a sigil sphere in front of you and then leap backwards as it explodes, damaging and slowing enemies caught in it.",
@@ -85,14 +85,14 @@
           ]
         },
         {
-          "desc": "Prepare to deflect all incoming ability damage. On a successful deflection, briefly become invulnerable and gain the ability to dash to an enemy hero whose attack you deflected. Hitting them deals spirit damage, knocks them back, applies slow and prevents stamina usage. While deflecting, bullets are reflected back at the attacker.",
+          "desc": "Prepare to deflect all incoming ability and melee damage. On a successful deflection, briefly become invulnerable and gain the ability to dash to an enemy hero whose attack you deflected. Hitting them deals spirit damage, knocks them back, applies slow and prevents stamina usage. While deflecting, bullets are reflected back at the attacker.",
           "iconUrl": "https://cdn.deadlock.wiki/Riposte.png",
           "key": "2",
           "name": "Riposte",
           "tiers": [
             "-9s Cooldown",
-            "+100 Damage",
-            "+1s Debuff Duration; Gain 75% Bullet, Spirit & Melee Lifesteal against the Riposte target for 13s"
+            "+100 Damage; +1.25s Debuff Duration",
+            "Gain 75% Bullet, Spirit & Melee Lifesteal against the Riposte target for 13s"
           ]
         },
         {
@@ -127,7 +127,7 @@
         "spirit",
         "tank"
       ],
-      "note": "S-tier frontliner. Baba's Brew cycles barrier, silence and burn; Threadsap now lasts 10s (was 16s) and her Spirit Resist scaling was cut again on 26 Nov. Feed The Birds hits harder (max damage 650) but Indomitable now blocks the pigeon.",
+      "note": "S-tier frontliner. Baba's Brew cycles barrier, silence and burn; Threadsap lasts 10s and her Spirit Resist scaling was cut on 26 Nov — but she has been buffed twice since: bullet resist −7% → −4%, Threadsap 26s cooldown with 18 + 0.3 spirit damage per bullet, Granny Long Legs 30s cooldown, Feed The Birds T1 range +5m, Granny light melee now deals spirit damage and she can melee while casting Feed The Birds. Indomitable still blocks the pigeon.",
       "abilities": [
         {
           "desc": "Weave a scraggly thread that follows your crosshair before bursting along its path, dealing spirit damage and stealing enemy Spirit, increased in effectiveness for Baba. While holding stolen Spirit, Baba deals bonus spirit damage with every bullet.",
@@ -141,7 +141,7 @@
           ]
         },
         {
-          "desc": "Your bench's legs extend, granting bonus move speed, higher jumps, Debuff Resistance and Melee Resistance. Light Melee: Perform a kick that knocks enemies back. Heavy Melee: Perform a ground pound that applies knockup, slow, and deals spirit damage. Hold Crouch / slide to charge a high jump, release to jump.",
+          "desc": "Your bench's legs extend, granting bonus move speed, higher jumps, Debuff Resistance and Melee Resistance. Light Melee: Perform a kick that knocks enemies back and deals spirit damage (26 + 0.32 spirit scaling). Heavy Melee: Perform a ground pound that applies knockup, slow, and deals spirit damage. Hold Crouch / slide to charge a high jump, release to jump.",
           "iconUrl": "https://cdn.deadlock.wiki/Granny_Long_Legs.png",
           "key": "2",
           "name": "Granny Long Legs",
@@ -168,7 +168,7 @@
           "key": "4",
           "name": "Feed The Birds",
           "tiers": [
-            "+4m Cast Range, +32% Max Slow",
+            "+5m Cast Range, +32% Max Slow",
             "-55s Cooldown",
             "+125 Max Damage, +1.5 Spirit Scaling, +0.5s Max Duration"
           ]
@@ -977,7 +977,7 @@
         "cc",
         "spirit"
       ],
-      "note": "Frozen Shelter domes his whole team. Top-tier support win rate in Nov 2026 — fights inside his dome are fights on his terms.",
+      "note": "Frozen Shelter domes his whole team. Top-tier support win rate in Nov 2026 — fights inside his dome are fights on his terms. Arctic Beam now ramps from 25% to full damage and slows over its first 2.5s, so the beam is weaker on first contact than it used to be.",
       "abilities": [
         {
           "desc": "Throw a grenade that explodes in a cloud of freezing ice that heals allies and applies spirit damage and move speed reduction to enemies.",
@@ -1002,7 +1002,7 @@
           ]
         },
         {
-          "desc": "Shoot freezing cold energy out in front of you, damaging targets and progressively reducing their movement and fire rate the longer you sustain the beam on them. You have reduced move speed while using Arctic Beam. The beam may also claim Souls.",
+          "desc": "Shoot freezing cold energy out in front of you, damaging targets and progressively reducing their movement and fire rate the longer you sustain the beam on them. Damage and slows ramp from 25% to full over the first 2.5s of beam contact. You have reduced move speed while using Arctic Beam. The beam may also claim Souls.",
           "iconUrl": "https://cdn.deadlock.wiki/Arctic_Beam.png",
           "key": "3",
           "name": "Arctic Beam",
@@ -2337,7 +2337,7 @@
         "cc",
         "burst"
       ],
-      "note": "Duellist carry who wants to end in 20–30 min (53.6% win rate there, 48.6% in 40+ min games). Alchemical Flask binds, Last Stand cleanses — don't let him reach his ~22 min Mercurial Magnum spike comfortably.",
+      "note": "Duellist carry who wants to end in 20–30 min (53.6% win rate there, 48.6% in 40+ min games). Alchemical Flask binds, Last Stand cleanses — don't let him reach his ~22 min Mercurial Magnum spike comfortably. Last Stand was trimmed on 29 Nov (lifesteal 90% → 70%, range 12m → 11m, DPS 70 → 65), so he is easier to finish inside it than the 26 Nov buff suggested.",
       "abilities": [
         {
           "desc": "Throw a flask that damages and reduces the weapon damage and move speed of enemies it hits.",
@@ -2379,7 +2379,7 @@
           "name": "Last Stand",
           "tiers": [
             "+4m Radius",
-            "+50 DPS; -40s Cooldown",
+            "+40 DPS; -40s Cooldown; +20% Hero Lifesteal",
             "+4s Duration; Unstoppable and +30% Resists while channeling"
           ]
         }
@@ -2394,7 +2394,7 @@
         "burst",
         "cc"
       ],
-      "note": "S-tier duellist. Card Trick homing cards, a teleport with a bullet shield, and Telekinesis lifts one target for a stun — she isolates and deletes one person, then leaves.",
+      "note": "S-tier duellist. Card Trick homing cards, a teleport with a bullet shield, and Telekinesis lifts one target for a stun — she isolates and deletes one person, then leaves. Card Trick T3 now also builds cards 8% faster.",
       "abilities": [
         {
           "desc": "Deal weapon damage to summon cards of a random suit. Each card can be thrown, dealing damage and applying a different effect depending on its suit. Cards thrown fly towards the enemy or point under your crosshair. Alt-cast to throw first card.",
@@ -2404,7 +2404,7 @@
           "tiers": [
             "+2 Charges",
             "+40 Damage and increased Spirit Scaling",
-            "All suits are improved and higher chance for Jokers"
+            "All suits are improved and higher chance for Jokers; +8% card generation rate"
           ]
         },
         {
