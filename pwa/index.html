@@ -6,75 +6,117 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Deadlock Counter Buying Guide</title>
-<link rel="manifest" href="manifest.webmanifest" />
-<meta name="theme-color" content="#0a0c14" />
-<meta name="description" content="Counter-buy guide for Deadlock — pick the enemy hero and their items, get the counter-buy the pros would buy. Unofficial fan companion, not affiliated with Valve." />
-<link rel="apple-touch-icon" href="icon-192.png" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spline+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#101318; --bg2:#171b22; --panel:#1b2029; --panel2:#222834;
-    --line:#333b4a; --ink:#eef1f6; --muted:#a7b0bf; --faint:#79839a;
-    --amber:#e0a83e; --amber-ink:#1a1405;
-    --enemy:#e4574d; --enemy-bg:rgba(228,87,77,.12);
-    --you:#3ec6b8; --you-bg:rgba(62,198,184,.10);
-    --good:#7bc47f;
-    --chip:#262d3a;
-    --iconbg:#10131a;
-    --shadow:0 10px 30px rgba(0,0,0,.35);
+    color-scheme:light;
+    --bg:#e9eafb; --bg2:#dfe1f7; --panel:#ffffff; --panel2:#f2f3fd;
+    --line:#d6d7f2; --ink:#23203a; --muted:#5c5878; --faint:#77718f;
+    --accent:#d97706; --on-accent:#23203a;
+    --enemy:#d64541; --enemy-bg:rgba(214,69,65,.10);
+    --you:#0f766e; --you-bg:rgba(15,118,110,.08);
+    --good:#2e7d32;
+    --chip:#e4e6fa;
+    --chip0-bg:#5eead4; --chip0-ink:#134e4a;
+    --chip1-bg:#c4b5fd; --chip1-ink:#4c1d95;
+    --chip2-bg:#fcd34d; --chip2-ink:#78350f;
+    --tile0:#ffe3b3; --tile1:#d7e6ff; --tile2:#e4dbff; --tile3:#c8f2df;
+    --overlay:rgba(35,32,58,.45);
+    --hero:#8b7cf6; --hero-soft:#ede9fe;
+    --alt-border:#c5bcf2;
+    --shadow:0 8px 20px rgba(91,84,166,.28);
+    --pill-shadow:0 4px 10px rgba(91,84,166,.22);
+    --iconbg:#f2f3fd;
     --cat-w:#d98a4a; --cat-v:#7bc47f; --cat-s:#c99ae0;
+    --shop-bg:#171310; --shop-panel:#241c15; --shop-line:#453723; --shop-ink:#f3ead8; --shop-muted:#b8a888;
   }
-  @media (prefers-color-scheme: light){
-    :root{
-      --bg:#f2efe9; --bg2:#e9e5dc; --panel:#fffdf8; --panel2:#f6f2e8;
-      --line:#d8d2c2; --ink:#1d2129; --muted:#5a6270; --faint:#8a8fa0;
-      --amber:#b97f14; --amber-ink:#fff8e6;
-      --enemy:#c23a30; --enemy-bg:rgba(194,58,48,.08);
-      --you:#0f7a6e; --you-bg:rgba(15,122,110,.08);
-      --good:#2e7d32;
-      --chip:#efe9da;
-      --shadow:0 10px 24px rgba(60,50,20,.12);
-      --cat-w:#a85f14; --cat-v:#2e7d32; --cat-s:#8b4fa8;
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --bg:#171226; --bg2:#1e1830; --panel:#251d3d; --panel2:#2d2450;
+      --line:#3e3568; --ink:#edeaf7; --muted:#b3abc9; --faint:#857ca6;
+      --accent:#e8a93e; --on-accent:#171226;
+      --enemy:#f26d5f; --enemy-bg:rgba(242,109,95,.14);
+      --you:#2dd4bf; --you-bg:rgba(45,212,191,.10);
+      --good:#7bc47f;
+      --chip:#2d2450;
+      --chip0-bg:#0f766e; --chip0-ink:#ccfbf1;
+      --chip1-bg:#6d28d9; --chip1-ink:#ede9fe;
+      --chip2-bg:#b45309; --chip2-ink:#fef3c7;
+      --tile0:#6b3d05; --tile1:#1d3a66; --tile2:#3a2a6b; --tile3:#0e4a38;
+      --overlay:rgba(0,0,0,.6);
+      --hero:#8b5cf6; --hero-soft:#332a5e;
+      --alt-border:#4a3f7d;
+      --shadow:0 8px 20px rgba(0,0,0,.5);
+      --pill-shadow:0 4px 10px rgba(0,0,0,.45);
+      --iconbg:#1e1830;
     }
   }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#171226; --bg2:#1e1830; --panel:#251d3d; --panel2:#2d2450;
+    --line:#3e3568; --ink:#edeaf7; --muted:#b3abc9; --faint:#857ca6;
+    --accent:#e8a93e; --on-accent:#171226;
+    --enemy:#f26d5f; --enemy-bg:rgba(242,109,95,.14);
+    --you:#2dd4bf; --you-bg:rgba(45,212,191,.10);
+    --good:#7bc47f;
+    --chip:#2d2450;
+    --chip0-bg:#0f766e; --chip0-ink:#ccfbf1;
+    --chip1-bg:#6d28d9; --chip1-ink:#ede9fe;
+    --chip2-bg:#b45309; --chip2-ink:#fef3c7;
+    --tile0:#6b3d05; --tile1:#1d3a66; --tile2:#3a2a6b; --tile3:#0e4a38;
+    --overlay:rgba(0,0,0,.6);
+    --hero:#8b5cf6; --hero-soft:#332a5e;
+    --alt-border:#4a3f7d;
+    --shadow:0 8px 20px rgba(0,0,0,.5);
+    --pill-shadow:0 4px 10px rgba(0,0,0,.45);
+    --iconbg:#1e1830;
+  }
+  :root[data-accent="gold"]{--accent:#e0a83e}
+  :root[data-accent="teal"]{--accent:#3ec6b8}
+  :root[data-accent="purple"]{--accent:#a78bfa}
+  :root[data-accent="red"]{--accent:#e4574d}
+  :root[data-accent="green"]{--accent:#7bc47f}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:16px;line-height:1.45}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,sans-serif;font-size:16px;line-height:1.45}
   button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min-height:36px}
   input,select{font:inherit}
-  h1,h2,h3{font-family:"Barlow Condensed","Barlow",sans-serif;margin:0;letter-spacing:.02em}
-  .wrap{max-width:1240px;margin:0 auto;padding:14px 16px 56px}
+  h1,h2,h3{font-family:"Spline Sans","Inter",sans-serif;margin:0;letter-spacing:.01em}
+  .wrap{max-width:960px;margin:0 auto;padding:14px 16px 56px}
 
-  header.intro{padding:4px 0 12px;border-bottom:2px solid var(--line);margin-bottom:12px}
-  header.intro h1{font-size:clamp(26px,4vw,38px);font-weight:700;text-transform:uppercase;line-height:1.02}
-  header.intro h1 .accent{color:var(--amber)}
-  header.intro p.lede{max-width:74ch;color:var(--muted);margin:6px 0 0;font-size:15.5px}
-  .patchline{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px}
-  .patchline span{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--muted)}
+  /* ---------- app header ---------- */
+  .app-header{border-top:3px solid var(--accent);background:var(--bg)}
+  .app-header-in{max-width:960px;margin:0 auto;padding:12px 16px 4px;display:flex;align-items:center;gap:12px}
+  .menu-btn{width:44px;height:44px;min-height:44px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:20px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:var(--pill-shadow)}
+  .menu-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .app-title{font-family:"Spline Sans","Inter",sans-serif;font-size:clamp(19px,3.4vw,24px);font-weight:700;line-height:1.1}
+  .app-title .accent{color:var(--accent)}
+
+  header.intro{padding:2px 0 12px;margin-bottom:12px}
+  header.intro p.lede{max-width:74ch;color:var(--muted);margin:4px 0 0;font-size:15.5px}
+  .patchline{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+  .patchline span{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted);box-shadow:var(--pill-shadow)}
   .patchline span b{color:var(--ink)}
 
-  .summary-bar{position:sticky;top:8px;z-index:40;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:7px 10px 7px 12px;margin-bottom:16px;box-shadow:var(--shadow)}
+  .summary-bar{position:sticky;top:8px;z-index:40;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:8px 10px 8px 14px;margin-bottom:16px;box-shadow:var(--shadow)}
   .sb-slot{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;min-height:32px}
-  .sb-img{width:30px;height:30px;border-radius:7px;background:var(--iconbg);object-fit:cover}
-  .sb-vs{font-family:"Barlow Condensed","Barlow",sans-serif;font-weight:700;color:var(--faint);letter-spacing:.08em;font-size:13px}
-  .sb-go{margin-left:auto;background:var(--amber);color:var(--amber-ink);font-weight:700;border-radius:999px;padding:8px 15px;text-decoration:none;display:inline-flex;align-items:center;min-height:38px;font-size:14.5px}
+  .sb-img{width:30px;height:30px;border-radius:10px;background:var(--iconbg);object-fit:cover}
+  .sb-vs{font-family:"Spline Sans","Inter",sans-serif;font-weight:700;color:var(--faint);letter-spacing:.08em;font-size:13px}
+  .sb-go{margin-left:auto;background:var(--accent);color:var(--on-accent);font-weight:700;border-radius:999px;padding:8px 16px;text-decoration:none;display:inline-flex;align-items:center;min-height:38px;font-size:14.5px;box-shadow:var(--pill-shadow)}
   .sb-go:hover{filter:brightness(1.07)}
 
   /* Versus: enemy and you side by side on desktop */
   .versus{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;position:relative}
   @media (max-width:900px){.versus{grid-template-columns:1fr}}
-  .vs-badge{position:absolute;left:50%;top:26px;transform:translateX(-50%);z-index:5;width:42px;height:42px;border-radius:50%;background:var(--amber);color:var(--amber-ink);font-family:"Barlow Condensed","Barlow",sans-serif;font-weight:700;font-size:17px;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg);box-shadow:var(--shadow)}
+  .vs-badge{position:absolute;left:50%;top:26px;transform:translateX(-50%);z-index:5;width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:"Spline Sans","Inter",sans-serif;font-weight:700;font-size:16px;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg);box-shadow:var(--pill-shadow)}
   @media (max-width:900px){.vs-badge{display:none}}
 
-  .side-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px 18px;box-shadow:var(--shadow)}
-  .side-panel.enemy{border-top:4px solid var(--enemy)}
-  .side-panel.you{border-top:4px solid var(--you)}
+  .side-panel{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:18px 20px 20px;box-shadow:var(--shadow)}
   .side-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .side-head h2{font-size:25px;text-transform:uppercase}
+  .side-head h2{font-size:23px;font-weight:700}
   .side-head h2 .who-enemy{color:var(--enemy)}
   .side-head h2 .who-you{color:var(--you)}
   .picked{font-weight:600;color:var(--muted);font-size:14px}
@@ -83,144 +125,242 @@
   .step-label:first-of-type{margin-top:12px}
   .field-label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px}
 
-  /* Custom dropdowns — hero picker (with hero icons) and per-slot item pickers (with item icons).
-     Native <select> menus can't show images, so these are button + panel menus. */
+  /* ---------- pickers: triggers + full sheets ---------- */
   .dd{position:relative}
-  .dd-trigger{width:100%;display:flex;align-items:center;gap:10px;padding:8px 38px 8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);min-height:48px;font-weight:600;cursor:pointer;text-align:left;position:relative}
-  .dd-trigger::after{content:"";position:absolute;right:13px;top:50%;width:9px;height:9px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+  .dd-trigger{width:100%;display:flex;align-items:center;gap:10px;padding:8px 38px 8px 10px;border-radius:16px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);min-height:52px;font-weight:600;cursor:pointer;text-align:left;position:relative;box-shadow:var(--pill-shadow)}
+  .dd-trigger::after{content:"";position:absolute;right:15px;top:50%;width:9px;height:9px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:translateY(-70%) rotate(45deg);pointer-events:none}
   .dd-trigger:hover{border-color:var(--faint)}
-  .dd-trigger:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
-  .dd-trigger[aria-expanded="true"]{border-color:var(--amber)}
-  .dd-trigger img.dd-hero-icon{width:34px;height:34px;border-radius:8px;background:var(--iconbg);object-fit:cover;flex:none}
+  .dd-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .dd-trigger[aria-expanded="true"]{border-color:var(--accent)}
+  .dd-trigger img.dd-hero-icon{width:36px;height:36px;border-radius:12px;background:var(--iconbg);object-fit:cover;flex:none}
   .dd-trigger .dd-trigger-txt{min-width:0}
   .dd-trigger .dd-trigger-name{display:block;font-size:15.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .dd-trigger .dd-trigger-sub{display:block;font-size:12px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .dd-trigger .dd-placeholder{color:var(--muted);font-size:15px}
-  .dd-panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);z-index:200;overflow:hidden}
-  .dd-panel.open{display:flex;flex-direction:column}
-  .dd-search-wrap{padding:8px;border-bottom:1px solid var(--line);background:var(--panel2);flex:none}
-  .dd-search{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:14.5px;min-height:40px}
-  .dd-search:focus-visible{outline:2px solid var(--amber);outline-offset:0}
-  .dd-list{overflow-y:auto;overscroll-behavior:contain;padding:5px}
-  .dd-group-label{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);padding:9px 9px 4px}
+  .dd-panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);z-index:300;overflow:hidden}
+  .dd-panel.open{display:flex;flex-direction:column;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 32px));max-height:86vh}
+  @media (max-width:640px){
+    .dd-panel.open{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;max-height:88vh;border-radius:28px 28px 0 0}
+  }
+  .sheet-head{display:flex;align-items:center;gap:10px;padding:16px 18px 10px;flex:none}
+  .sheet-head h3{font-size:20px;font-weight:700;flex:1;min-width:0}
+  .sheet-close{width:38px;height:38px;min-height:38px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:var(--pill-shadow)}
+  .sheet-close:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .sheet-hint{margin:0 18px 8px;font-size:12.5px;color:var(--faint);flex:none}
+  .dd-search-wrap{padding:2px 14px 10px;flex:none}
+  .dd-search{width:100%;padding:11px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:15px;min-height:46px;box-shadow:var(--pill-shadow)}
+  .dd-search:focus-visible{outline:2px solid var(--accent);outline-offset:0}
+  .dd-list{overflow-y:auto;overscroll-behavior:contain;padding:4px 10px 12px}
+  .dd-group-label{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);padding:10px 9px 4px}
   .dd-group-label.cat-Weapon{color:var(--cat-w)}
   .dd-group-label.cat-Vitality{color:var(--cat-v)}
   .dd-group-label.cat-Spirit{color:var(--cat-s)}
-  .dd-option{width:100%;display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:8px;text-align:left;min-height:44px}
-  .dd-option:hover:not(:disabled),.dd-option:focus-visible{background:var(--panel2)}
-  .dd-option:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
-  .dd-option img{width:30px;height:30px;border-radius:7px;background:var(--iconbg);object-fit:cover;flex:none}
-  .dd-option .dd-opt-txt{min-width:0;flex:1}
-  .dd-option .dd-opt-name{display:block;font-weight:600;font-size:14.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .dd-option .dd-opt-sub{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .dd-option .dd-opt-cost{font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap;flex:none}
-  .dd-option[aria-selected="true"]{background:var(--chip);box-shadow:inset 0 0 0 1px var(--amber)}
-  .dd-option:disabled{opacity:.45;cursor:not-allowed}
-  .dd-option .dd-opt-badge{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);flex:none}
-  .dd-clear-option{color:var(--enemy);font-weight:600}
+  .dd-option{display:flex;align-items:center;gap:4px;padding:3px 4px;border-radius:16px}
+  .dd-opt-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:14px;text-align:left;min-height:48px}
+  .dd-opt-main:hover:not(:disabled),.dd-opt-main:focus-visible{background:var(--panel2)}
+  .dd-opt-main:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .dd-opt-main:disabled{opacity:.45;cursor:not-allowed}
+  .dd-tile{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:var(--pill-shadow)}
+  .dd-tile.t0{background:var(--tile0)} .dd-tile.t1{background:var(--tile1)} .dd-tile.t2{background:var(--tile2)} .dd-tile.t3{background:var(--tile3)}
+  .dd-tile img{width:34px;height:34px;border-radius:9px;object-fit:cover}
+  .dd-option[aria-selected="true"] .dd-tile{background:#7c3aed}
+  .dd-option[aria-selected="true"] .dd-opt-main{background:var(--hero-soft)}
+  .dd-opt-txt{min-width:0;flex:1}
+  .dd-opt-name{display:block;font-weight:600;font-size:14.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dd-opt-sub{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dd-opt-cost{font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap;flex:none}
+  .dd-opt-badge{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);flex:none}
+  .dd-check{color:#7c3aed;font-weight:700;font-size:16px;flex:none;width:18px;text-align:center}
+  .dd-fav{width:40px;height:40px;min-height:40px;border-radius:50%;font-size:19px;line-height:1;color:var(--faint);display:flex;align-items:center;justify-content:center;flex:none}
+  .dd-fav[aria-pressed="true"]{color:var(--accent)}
+  .dd-fav:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .dd-clear-option{width:100%;display:flex;align-items:center;gap:10px;padding:9px;border-radius:14px;text-align:left;min-height:44px;color:var(--enemy);font-weight:600}
+  .dd-clear-option:hover:not(:disabled),.dd-clear-option:focus-visible{background:var(--panel2)}
+  .dd-clear-option:disabled{opacity:.45;cursor:not-allowed}
   .dd-empty-note{padding:12px;font-size:13.5px;color:var(--muted)}
   .slots-instruction{font-size:13.5px;color:var(--muted);margin:0}
 
-  .picked-card{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--amber);border-radius:12px;padding:9px 12px;margin-top:10px}
+  .picked-card{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--accent);border-radius:20px;padding:10px 14px;margin-top:10px;cursor:pointer;width:100%;text-align:left}
   .picked-card[hidden]{display:none}
-  .picked-card img{width:56px;height:56px;border-radius:10px;background:var(--iconbg);object-fit:cover}
+  .picked-card img{width:56px;height:56px;border-radius:14px;background:var(--iconbg);object-fit:cover}
   .pc-info{min-width:0}
-  .pc-name{font-family:"Barlow Condensed","Barlow",sans-serif;font-size:23px;font-weight:700;line-height:1.05;text-transform:uppercase;letter-spacing:.02em}
+  .pc-name{font-family:"Spline Sans","Inter",sans-serif;font-size:22px;font-weight:700;line-height:1.05;letter-spacing:.01em}
   .pc-role{font-size:13px;color:var(--muted)}
-  .hero-note{font-size:13.5px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:9px 12px;margin-top:10px}
+  .pc-hint{font-size:11.5px;color:var(--faint);margin-left:auto;flex:none;text-align:right}
+  .hero-note{font-size:13.5px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:10px 13px;margin-top:10px}
   .hero-note b{color:var(--ink)}
   .hero-note[hidden]{display:none}
 
-  /* 12 build slots, like the in-game build */
+  /* 12 build slots, pastel tiles like the app */
   .slots-head{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-top:14px}
   .slots-title{font-weight:700;font-size:14.5px}
   .slots-total{font-size:13px;color:var(--muted);font-weight:600}
-  .clear-btn{border:1px solid var(--line);border-radius:9px;padding:7px 12px;background:var(--panel2);font-weight:600;font-size:13.5px;margin-left:auto}
+  .clear-btn{border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--panel2);font-weight:600;font-size:13.5px;margin-left:auto;box-shadow:var(--pill-shadow)}
   .clear-btn:hover{border-color:var(--faint)}
-  .slots-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px}
+  .slots-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
   .slot-dd{position:relative;min-width:0}
-  .slot-dd.open{z-index:60}
-  button.slot-trigger{border-radius:10px;min-height:92px;padding:7px 5px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;position:relative;width:100%;height:100%;min-width:0}
-  button.slot-trigger.empty{border:1.5px dashed var(--line);background:var(--bg2);color:var(--faint);justify-content:center}
-  button.slot-trigger.empty:hover{border-color:var(--amber);color:var(--ink)}
-  button.slot-trigger.filled{border:1px solid var(--line);background:var(--chip);justify-content:flex-start}
-  button.slot-trigger.filled:hover{border-color:var(--amber)}
-  button.slot-trigger.filled.cat-Weapon{border-top:3px solid var(--cat-w)}
-  button.slot-trigger.filled.cat-Vitality{border-top:3px solid var(--cat-v)}
-  button.slot-trigger.filled.cat-Spirit{border-top:3px solid var(--cat-s)}
-  button.slot-trigger:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
-  button.slot-trigger[aria-expanded="true"]{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
-  .slot-num{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  button.slot-trigger{border-radius:16px;min-height:92px;padding:7px 5px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;position:relative;width:100%;height:100%;min-width:0;box-shadow:var(--pill-shadow);border:1px solid transparent}
+  button.slot-trigger.t0{background:var(--tile0)} button.slot-trigger.t1{background:var(--tile1)} button.slot-trigger.t2{background:var(--tile2)} button.slot-trigger.t3{background:var(--tile3)}
+  button.slot-trigger.empty{color:var(--muted);justify-content:center}
+  button.slot-trigger.empty:hover{border-color:var(--accent);color:var(--ink)}
+  button.slot-trigger.filled{justify-content:flex-start;color:var(--ink)}
+  button.slot-trigger.filled:hover{border-color:var(--accent)}
+  button.slot-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  button.slot-trigger[aria-expanded="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .slot-num{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;opacity:.75}
+  .slot-plus{font-size:30px;font-weight:700;line-height:1}
   .slot-empty-txt{font-size:11px;line-height:1.25}
   .slot-caret{font-size:10px;color:var(--faint);line-height:1}
-  button.slot-trigger.filled img{width:34px;height:34px;border-radius:7px;background:var(--iconbg);object-fit:cover}
+  button.slot-trigger.filled img{width:36px;height:36px;border-radius:10px;background:var(--iconbg);object-fit:cover}
   .slot-name{font-weight:600;font-size:11.5px;line-height:1.15;overflow-wrap:break-word}
-  .slot-cost{font-size:10.5px;color:var(--faint);font-weight:700}
+  .slot-cost{font-size:10.5px;font-weight:700;opacity:.7}
   .slot-msg{font-size:13px;font-weight:600;color:var(--enemy);min-height:19px;margin:7px 0 0}
   .slot-msg:empty{min-height:0;margin:0}
   .slots-hint{font-size:12.5px;color:var(--faint);margin:7px 0 0}
 
   .budget-row{display:flex;gap:7px;flex-wrap:wrap}
-  .budget-btn{border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:8px 14px;font-weight:600}
-  .budget-btn[aria-pressed="true"]{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber);background:var(--chip)}
+  .budget-btn{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:8px 16px;font-weight:600;box-shadow:var(--pill-shadow)}
+  .budget-btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 
   /* Results — full width under the two build panels */
-  .results{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
-  .results h2{font-size:26px;text-transform:uppercase}
-  .results-body-grid{display:block}
-  @media (min-width:981px){.results .alt{max-width:860px}}
+  .results{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:20px;box-shadow:var(--shadow)}
+  .results h2{font-size:25px;font-weight:700}
   .threat-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
-  .threat-chips span{font-size:12px;font-weight:700;letter-spacing:.03em;background:var(--enemy-bg);color:var(--enemy);border:1px solid var(--enemy);border-radius:999px;padding:4px 10px;text-transform:uppercase}
+  .threat-chips span{font-size:12px;font-weight:700;letter-spacing:.03em;border-radius:999px;padding:5px 11px;text-transform:uppercase;box-shadow:var(--pill-shadow)}
+  .threat-chips span:nth-child(3n+1){background:var(--chip0-bg);color:var(--chip0-ink)}
+  .threat-chips span:nth-child(3n+2){background:var(--chip1-bg);color:var(--chip1-ink)}
+  .threat-chips span:nth-child(3n){background:var(--chip2-bg);color:var(--chip2-ink)}
   .empty{color:var(--muted);font-size:15px;margin-top:10px}
   .empty b{color:var(--ink)}
-  .counter-img{width:26px;height:26px;border-radius:6px;background:var(--iconbg);object-fit:cover;vertical-align:-7px;margin-right:8px}
-  .top-pick{margin-top:14px;background:var(--panel2);border:1px solid var(--amber);border-radius:12px;padding:15px;max-width:860px}
-  .top-pick .tp-label{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--amber)}
+  .counter-img{width:26px;height:26px;border-radius:8px;background:var(--iconbg);object-fit:cover;vertical-align:-7px;margin-right:8px}
+  .top-pick{margin-top:14px;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;border:2px solid var(--accent);border-radius:28px;padding:18px;box-shadow:var(--shadow);cursor:pointer}
+  .top-pick .tp-label{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#fff}
   .pick-head{display:flex;align-items:center;gap:12px;margin-top:6px}
-  .pick-img{width:54px;height:54px;border-radius:10px;border:1px solid var(--line);flex:none}
-  .top-pick h3{font-size:30px;line-height:1.05}
+  .pick-img{width:54px;height:54px;border-radius:14px;border:1px solid rgba(255,255,255,.4);flex:none;background:rgba(255,255,255,.12)}
+  .top-pick h3{font-size:29px;line-height:1.05;color:#fff}
   .meta-line{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-  .meta-line span{font-size:12.5px;font-weight:600;background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--muted)}
-  .top-pick p.desc,.alt p.desc{font-size:14.5px;color:var(--muted);margin:9px 0 0}
+  .meta-line span{font-size:12.5px;font-weight:600;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
+  .top-pick .meta-line span{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff}
+  .top-pick p.desc{font-size:14.5px;color:rgba(255,255,255,.93);margin:9px 0 0}
+  .alt p.desc{font-size:14.5px;color:var(--muted);margin:9px 0 0}
   ul.why{margin:10px 0 0;padding-left:18px;font-size:14px}
   ul.why li{margin:4px 0}
-  .alt{border-top:1px solid var(--line);padding:13px 2px 2px;margin-top:13px}
+  .alt{background:var(--panel);border:1px solid var(--alt-border);border-radius:28px;padding:16px 18px;margin-top:12px;box-shadow:var(--shadow);cursor:pointer}
   .alt-head{display:flex;align-items:center;gap:10px}
-  .alt-img{width:34px;height:34px;border-radius:7px;border:1px solid var(--line);flex:none}
+  .alt-img{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);flex:none}
   .alt h3{font-size:21px;flex:1}
   .alt .rank{font-size:12px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
-  .warn{margin-top:14px;font-size:13.5px;background:var(--enemy-bg);border:1px solid var(--enemy);border-radius:9px;padding:10px 12px;max-width:860px}
+  .warn{margin-top:14px;font-size:13.5px;background:var(--enemy-bg);border:1px solid var(--enemy);border-radius:16px;padding:11px 13px}
   .warn b{color:var(--enemy)}
-  .note-box{margin-top:12px;font-size:13.5px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:10px 12px;max-width:860px}
+  .note-box{margin-top:12px;font-size:13.5px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:11px 13px}
+  .shop-hint{font-size:12.5px;color:var(--faint);margin:12px 0 0}
 
   /* Layout switcher — Full build vs Quick pick */
   .mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-  @media (max-width:560px){.mode-switch{grid-template-columns:1fr}}
-  .mode-btn{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:56px;box-shadow:var(--shadow)}
+  @media (max-width:640px){.mode-switch{grid-template-columns:1fr}}
+  .mode-btn{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:28px;padding:14px 18px;min-height:60px;box-shadow:var(--shadow)}
   .mode-btn:hover{border-color:var(--faint)}
-  .mode-btn:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
-  .mode-btn[aria-pressed="true"]{border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber),var(--shadow)}
-  .mode-btn .mode-name{font-family:"Barlow Condensed","Barlow",sans-serif;font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;line-height:1.05}
-  .mode-btn[aria-pressed="true"] .mode-name{color:var(--amber)}
+  .mode-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .mode-btn[aria-pressed="true"]{border-color:var(--accent)}
+  .mode-btn .mode-name{font-family:"Spline Sans","Inter",sans-serif;font-size:21px;font-weight:700;letter-spacing:.02em;line-height:1.05}
+  .mode-btn[aria-pressed="true"] .mode-name{color:var(--accent)}
   .mode-btn .mode-sub{font-size:13px;color:var(--muted);font-weight:500}
 
   /* Quick pick layout */
   .quick-types{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
   @media (max-width:700px){.quick-types{grid-template-columns:1fr}}
-  .type-select{width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);min-height:48px;font-weight:600;cursor:pointer}
+  .type-select{width:100%;padding:10px 14px;border-radius:16px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);min-height:50px;font-weight:600;cursor:pointer;box-shadow:var(--pill-shadow)}
   .type-select:hover{border-color:var(--faint)}
-  .type-select:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
-  footer{margin-top:26px;border-top:1px solid var(--line);padding-top:12px;color:var(--faint);font-size:13.5px;max-width:78ch}
+  .type-select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+  /* Patch view — card like the app's Patch screen, then the notes */
+  .patch-card{background:var(--panel);border:2px solid var(--hero);border-radius:28px;padding:20px;box-shadow:var(--shadow)}
+  .patch-card h2{font-size:29px;line-height:1.1}
+  .patch-currency{font-size:14.5px;font-weight:600;color:var(--muted);margin:8px 0 0}
+  .patch-notes{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:20px;box-shadow:var(--shadow)}
+  .patch-notes p{font-size:15px;color:var(--muted);line-height:1.55;margin:0 0 13px}
+  .patch-notes p:last-child{margin-bottom:0}
+  .patch-notes p b{color:var(--ink)}
+  .patch-notes a{color:var(--muted)}
+
+  /* ---------- scrim, drawer, settings, shop modal ---------- */
+  .scrim{position:fixed;inset:0;background:var(--overlay);z-index:280;opacity:0;pointer-events:none;transition:opacity .22s ease}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;left:0;bottom:0;width:min(300px,86vw);background:var(--bg);border-right:3px solid var(--accent);border-radius:0 28px 28px 0;z-index:320;transform:translateX(-106%);transition:transform .26s ease;display:none;flex-direction:column;padding:18px 16px;box-shadow:var(--shadow)}
+  .drawer.prep{display:flex}
+  .drawer.open{transform:translateX(0)}
+  .drawer-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .drawer-head h2{font-size:22px;font-weight:700;flex:1}
+  .drawer nav{display:flex;flex-direction:column;gap:6px}
+  .drawer-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 16px;border-radius:999px;font-weight:600;font-size:15.5px;min-height:48px;color:var(--ink)}
+  .drawer-item:hover{background:var(--panel2)}
+  .drawer-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .drawer-item.active{background:var(--accent);color:var(--on-accent);box-shadow:var(--pill-shadow)}
+  .sheet-modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(480px,calc(100vw - 32px));max-height:88vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);z-index:330;padding:6px 20px 20px}
+  .sheet-modal[hidden]{display:none}
+  .set-label{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin:16px 0 8px}
+  .seg-row{display:flex;gap:6px;flex-wrap:wrap}
+  .seg-btn{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:9px 18px;font-weight:600;box-shadow:var(--pill-shadow)}
+  .seg-btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  .accent-row{display:flex;gap:10px;flex-wrap:wrap}
+  .accent-opt{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--muted);min-height:44px;padding:4px}
+  .accent-swatch{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);box-shadow:var(--pill-shadow);display:block}
+  .accent-opt[aria-pressed="true"]{color:var(--ink)}
+  .accent-opt[aria-pressed="true"] .accent-swatch{border-color:var(--ink);box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
+  .accent-opt:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:12px}
+
+  /* Dark Deadlock-shop detail modal (always dark, like the in-game shop) */
+  .shop-modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,calc(100vw - 28px));max-height:88vh;overflow-y:auto;background:var(--shop-bg);color:var(--shop-ink);border:1px solid var(--shop-line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.6);z-index:340;padding:0 0 18px}
+  .shop-modal[hidden]{display:none}
+  .shop-band{height:8px;border-radius:20px 20px 0 0}
+  .shop-band.cat-Weapon{background:var(--cat-w)} .shop-band.cat-Vitality{background:var(--cat-v)} .shop-band.cat-Spirit{background:var(--cat-s)}
+  .shop-head{display:flex;gap:14px;padding:16px 18px 0;align-items:flex-start}
+  .shop-icon{width:64px;height:64px;border-radius:12px;border:1px solid var(--shop-line);background:#0d0a08;object-fit:cover;flex:none}
+  .shop-titles{flex:1;min-width:0}
+  .shop-cat{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .shop-cat.cat-Weapon{color:var(--cat-w)} .shop-cat.cat-Vitality{color:var(--cat-v)} .shop-cat.cat-Spirit{color:var(--cat-s)}
+  .shop-name{font-family:"Spline Sans","Inter",sans-serif;font-size:26px;font-weight:700;line-height:1.05;margin-top:2px}
+  .shop-role{font-size:13px;color:var(--shop-muted);margin-top:3px}
+  .shop-close{width:38px;height:38px;min-height:38px;border-radius:50%;background:var(--shop-panel);border:1px solid var(--shop-line);color:var(--shop-ink);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+  .shop-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px 0}
+  .tier-pips{display:inline-flex;gap:4px}
+  .tier-pips i{width:11px;height:11px;border-radius:3px;background:#3a2f22;display:block}
+  .tier-pips i.on{background:#e0a83e}
+  .shop-cost{font-weight:700;color:#e0a83e;font-size:15px}
+  .shop-tier-txt{font-size:12.5px;color:var(--shop-muted);font-weight:600}
+  .shop-desc{padding:12px 18px 0;font-size:14.5px;color:#ddd2ba;line-height:1.5}
+  .ability-block{margin:14px 14px 0;background:var(--shop-panel);border:1px solid var(--shop-line);border-radius:14px;padding:12px 14px}
+  .ability-head{display:flex;align-items:center;gap:10px}
+  .ability-icon{width:42px;height:42px;border-radius:9px;background:#0d0a08;border:1px solid var(--shop-line);object-fit:cover;flex:none}
+  .ability-key{width:22px;height:22px;border-radius:6px;background:#e0a83e;color:#1a1405;font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;flex:none}
+  .ability-name{font-family:"Spline Sans","Inter",sans-serif;font-weight:700;font-size:17px}
+  .ability-desc{font-size:13.5px;color:#ddd2ba;margin:8px 0 0;line-height:1.5}
+  .ability-tiers{margin:9px 0 0;padding:0;list-style:none}
+  .ability-tiers li{font-size:13px;color:var(--shop-muted);padding:5px 0 0;display:flex;gap:8px}
+  .ability-tiers .t-num{font-weight:700;color:#e0a83e;flex:none}
+  @media (prefers-reduced-motion: reduce){
+    .drawer,.scrim{transition:none}
+    html{scroll-behavior:auto}
+  }
+
+  footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;color:var(--faint);font-size:13.5px;text-align:center}
+  footer .disclaimer{font-weight:600;color:var(--muted);margin:0 0 6px}
+  footer p{margin:0}
   footer a{color:var(--muted)}
-  footer details{margin-top:8px}
-  footer summary{cursor:pointer;font-weight:600;color:var(--muted)}
-  footer details p{margin:8px 0 0}
 </style>
+<script>
+(function(){try{var t=localStorage.getItem("dcb-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);var a=localStorage.getItem("dcb-accent");if(a)document.documentElement.setAttribute("data-accent",a);}catch(e){}})();
+</script>
 </head>
 <body>
+<header class="app-header">
+  <div class="app-header-in">
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">&#9776;</button>
+    <div class="app-title">Deadlock <span class="accent">Counter Buying</span> Guide</div>
+  </div>
+</header>
 <div class="wrap">
   <header class="intro">
-    <h1>Deadlock <span class="accent">Counter Buying</span> Guide</h1>
     <p class="lede">Pick the enemy hero and their items, pick yours, and get the counter-buy the pros would buy.</p>
     <div class="patchline">
       <span>Patch <b>Minor Update 11-30-2026</b></span>
@@ -258,10 +398,10 @@
         <div class="step-label">1 · Enemy hero</div>
         <span class="field-label" id="enemy-hero-label">Choose the enemy hero</span>
         <div class="dd" id="enemy-hero-dd" role="group" aria-labelledby="enemy-hero-label"></div>
-        <div class="picked-card" id="enemy-card" hidden>
+        <button type="button" class="picked-card" id="enemy-card" hidden>
           <img id="enemy-card-img" alt="" />
-          <div class="pc-info"><div class="pc-name" id="enemy-card-name"></div><div class="pc-role" id="enemy-card-role"></div></div>
-        </div>
+          <div class="pc-info"><div class="pc-name" id="enemy-card-name"></div><div class="pc-role" id="enemy-card-role"></div></div><span class="pc-hint">View abilities</span>
+        </button>
         <div class="hero-note" id="enemy-note" hidden></div>
         <div class="step-label">2 · What are they building?</div>
         <p class="slot-msg" id="enemy-msg" aria-live="polite"></p>
@@ -284,10 +424,10 @@
         <div class="step-label">3 · Your hero</div>
         <span class="field-label" id="you-hero-label">Choose your hero</span>
         <div class="dd" id="you-hero-dd" role="group" aria-labelledby="you-hero-label"></div>
-        <div class="picked-card" id="you-card" hidden>
+        <button type="button" class="picked-card" id="you-card" hidden>
           <img id="you-card-img" alt="" />
-          <div class="pc-info"><div class="pc-name" id="you-card-name"></div><div class="pc-role" id="you-card-role"></div></div>
-        </div>
+          <div class="pc-info"><div class="pc-name" id="you-card-name"></div><div class="pc-role" id="you-card-role"></div></div><span class="pc-hint">View abilities</span>
+        </button>
         <div class="hero-note" id="you-note" hidden></div>
         <div class="step-label">4 · What do you already own?</div>
         <p class="slot-msg" id="you-msg" aria-live="polite"></p>
@@ -327,10 +467,10 @@
       <div class="step-label">1 · Enemy hero</div>
       <span class="field-label" id="quick-hero-label">Choose the enemy hero</span>
       <div class="dd" id="quick-hero-dd" role="group" aria-labelledby="quick-hero-label"></div>
-      <div class="picked-card" id="quick-card" hidden>
+      <button type="button" class="picked-card" id="quick-card" hidden>
         <img id="quick-card-img" alt="" />
-        <div class="pc-info"><div class="pc-name" id="quick-card-name"></div><div class="pc-role" id="quick-card-role"></div></div>
-      </div>
+        <div class="pc-info"><div class="pc-name" id="quick-card-name"></div><div class="pc-role" id="quick-card-role"></div></div><span class="pc-hint">View abilities</span>
+      </button>
       <div class="hero-note" id="quick-note" hidden></div>
       <div class="quick-types">
         <div>
@@ -364,21 +504,67 @@
     </aside>
   </div>
 
-  <footer>
-    Hero portraits and item icons from the <a href="https://deadlock.wiki/Item" target="_blank" rel="noopener">Deadlock Wiki</a>. Valve patches land roughly every five days — re-check before a ranked session.
-    <details>
-      <summary>About the pro rules, sources &amp; patch notes</summary>
-      <p><b>Patch currency — verified 1 Dec 2026:</b> Minor Update 11-30-2026 (Valve, posted 30 Nov 2026) is the live balance patch, confirmed across the official patch notes, the Deadlock Wiki and the dev tracker. Roster verified at 44 heroes — Mina is a hero; Nurse Harrow is the newest; no 45th hero announced.</p>
+  <!-- PATCH — patch info & notes, its own tab -->
+  <div id="patch-mode" hidden>
+    <section class="patch-card" aria-labelledby="patch-h">
+      <h2 id="patch-h">Minor Update 11-30-2026</h2>
+      <p class="patch-currency">Patch currency — verified 1 Dec 2026</p>
+      <div class="meta-line">
+        <span>44 heroes</span>
+        <span>156 items</span>
+        <span>Data version 1</span>
+      </div>
+    </section>
+    <section class="patch-notes" aria-label="Patch notes and sources">
+      <p><b>Patch currency — verified 1 Dec 2026:</b> Minor Update 11-30-2026 (Valve, posted 30 Nov 2026) is the live balance patch, confirmed across the official patch notes, the Deadlock Wiki and the dev tracker. Mina is a hero.</p>
       <p><b>What 26 Nov changed system-wide:</b> base health −8% (moved into boons, so heroes are squishier early), bullet damage growth +5% per boon for most heroes, first kill 125 → 175 souls, comeback souls cut and redirected to the poorest teammates, and damage amps/penalties (Rebuttal, Inhibitor, Cheat Death, Curse, Eldritch Shot) now apply to all damage types — those counters are stronger than this guide previously rated them.</p>
       <p><b>What 27–30 Nov changed system-wide:</b> base health +25 for all heroes and base gun damage +4% for 33 of 44 heroes (partly walking back the 26 Nov −8% health cut), Ranked hero unlock 35 → 30 points, objective bounty share 25% → 40%, troopers hit objectives up to 25% harder after 10 minutes, Haunts pay more (medium Haunts 71 → 85 souls) and crates respawn faster (165s). The Mid-Boss roar threshold now depends on the net-worth lead (10% behind, 30% even, 60% ahead) while the Rejuvenator crystal drops after a flat 6.5s, and the trailing team no longer gains resists from the Unstable Rift.</p>
       <p><b>Where the pro rules come from:</b> the <a href="https://deadlockhandbook.com/items/counter-building/" target="_blank" rel="noopener">Deadlock Handbook counter-building cheat sheet</a> (match data since 5 Nov 2026); <a href="https://deadlockitembuilder.com/counter-item-helper" target="_blank" rel="noopener">Deadlock Item Builder's per-hero counter pages</a> (17 read in full, stats refreshed 11–20 Nov 2026); <a href="https://guides-factory.com/guides/deadlock-counter-items-guide" target="_blank" rel="noopener">Guides-Factory's counter-items guide</a>; <a href="https://denypick.com/counter-items/healing/" target="_blank" rel="noopener">DenyPick</a>; Valve's <a href="https://allpatchnotes.com/g/deadlock/minor-update-11-26-2026" target="_blank" rel="noopener">11-26-2026 patch notes</a>; and two older per-hero lists kept only where corroborated and capped at Thin confidence — <a href="https://esportsinsider.com/deadlock-guide-to-counter-every-hero" target="_blank" rel="noopener">Esports Insider (Jul 2025)</a> and <a href="https://www.followchain.org/counter-each-hero-deadlock/" target="_blank" rel="noopener">Poketape (Oct 2024)</a>, with item names translated to current ones. deadlock.coach was checked and carries no counter-buy content, so nothing here cites it. “Pro” here means high-MMR / guide-author consensus — no source named an individual pro player behind a rule (the closest named creator is Ansonex's counter-items video, via Guides-Factory).</p>
       <p><b>Confidence:</b> Strong = 2+ independent current sources agree. Moderate = 1 current source plus principle corroboration, or 2 older sources. Thin = a single older source — Infernus, Viscous and Yamato lean on these most; verify in game.</p>
       <p><b>Caveats carried from the validation sweep:</b> no reveal/true-sight counter-buy item exists in any source searched — stealth has no item answer here, and none was invented. Toxic Bullets' healing cut is disputed between current sources (−35% vs −40%) and Decay's too (−50% vs −55%) — check the live shop tooltip before quoting a number. Healbane stacking is settled by Valve: 2 stacks ≈54.7%, 4 stacks ≈72% after 4 Nov. Anti-heal does not shrink barriers (Plot Armor, Royal Pestments) and does not prevent Victor's revive. Dispel Magic does NOT remove Pocket's Affliction — Divine Barrier is the only cleanse that does. A few item categories (Tankbuster, Escalating Exposure, Focus Lens) weren't re-confirmed in current sources; their costs and tiers were.</p>
       <p>The item pickers list the complete shop — all 156 items: Weapon (53), Vitality (54) and Spirit (49) — cross-checked item-by-item against the Deadlock Wiki item list.</p>
-    </details>
+    </section>
+  </div>
+
+  <footer>
+    <p class="disclaimer">Unofficial fan guide — not affiliated with or endorsed by Valve.</p>
+    <p>Hero portraits and item icons from the <a href="https://deadlock.wiki/Item" target="_blank" rel="noopener">Deadlock Wiki</a>. Valve patches land roughly every five days — re-check before a ranked session.</p>
   </footer>
 </div>
 
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-label="Menu">
+    <div class="drawer-head"><h2>Menu</h2><button class="sheet-close" id="drawer-close" type="button" aria-label="Close menu">&#10005;</button></div>
+    <nav>
+      <button class="drawer-item active" id="drawer-full" type="button">Full build</button>
+      <button class="drawer-item" id="drawer-quick" type="button">Quick pick</button>
+      <button class="drawer-item" id="drawer-patch" type="button">Patch</button>
+      <button class="drawer-item" id="drawer-settings" type="button">Settings</button>
+    </nav>
+  </aside>
+  <section class="sheet-modal" id="settings-panel" hidden aria-label="Settings">
+    <div class="sheet-head" style="padding-left:0;padding-right:0"><h3>Settings</h3><button class="sheet-close" id="settings-close" type="button" aria-label="Close settings">&#10005;</button></div>
+    <div class="set-label">Theme</div>
+    <div class="seg-row" role="group" aria-label="Theme">
+      <button class="seg-btn" type="button" data-theme-opt="system" aria-pressed="true">System</button>
+      <button class="seg-btn" type="button" data-theme-opt="dark" aria-pressed="false">Dark</button>
+      <button class="seg-btn" type="button" data-theme-opt="light" aria-pressed="false">Light</button>
+    </div>
+    <div class="set-label">Accent colour</div>
+    <div class="accent-row" role="group" aria-label="Accent colour">
+      <button class="accent-opt" type="button" data-accent-opt="gold" aria-pressed="false"><span class="accent-swatch" style="background:#e0a83e"></span>Gold</button>
+      <button class="accent-opt" type="button" data-accent-opt="teal" aria-pressed="false"><span class="accent-swatch" style="background:#3ec6b8"></span>Teal</button>
+      <button class="accent-opt" type="button" data-accent-opt="purple" aria-pressed="false"><span class="accent-swatch" style="background:#a78bfa"></span>Purple</button>
+      <button class="accent-opt" type="button" data-accent-opt="red" aria-pressed="false"><span class="accent-swatch" style="background:#e4574d"></span>Red</button>
+      <button class="accent-opt" type="button" data-accent-opt="green" aria-pressed="false"><span class="accent-swatch" style="background:#7bc47f"></span>Green</button>
+    </div>
+  </section>
+  <section class="shop-modal" id="shop-modal" hidden aria-label="Details"></section>
+
+<script>
+var ABILITIES = {"Abrams": [{"name": "Siphon Life", "key": "1", "desc": "Drain life from nearby enemies, dealing 22 spirit damage per second for 4 seconds and healing for 70% of the damage dealt (35% against non-heroes).", "tiers": ["-20s Cooldown", "+2s Duration", "+2m Radius and +22 DPS with improved Spirit scaling"], "icon": "assets/abilities/siphon-life.png"}, {"name": "Shoulder Charge", "key": "2", "desc": "Charge forward, pulling enemies you hit. Pushing a hero into a wall applies stun. If you collide with a hero you move faster during your charge.", "tiers": ["Applies +32% Slow for 3s", "On Wall Hit: +0.8s Stun Duration", "-18s Cooldown; On Hero Collide: +1.5 Weapon Damage for 6s"], "icon": "assets/abilities/shoulder-charge.png"}, {"name": "Infernal Resilience", "key": "3", "desc": "Gain bonus defensive attributes. Taking damage grants temporary regeneration for a portion of the damage taken.", "tiers": ["+200 Max Health", "+18% Melee Lifesteal", "+20% Debuff Resist and +9% Damage Regenerated"], "icon": "assets/abilities/infernal-resilience.png"}, {"name": "Seismic Impact", "key": "4", "desc": "Leap high into the air before crashing into the ground, dealing spirit damage and applying stun.", "tiers": ["-30s Cooldown", "+0.8s Stun Duration", "On cast, become Unstoppable for 5s and +6m Impact Radius"], "icon": "assets/abilities/seismic-impact.png"}], "Apollo": [{"name": "Disengaging Sigil", "key": "1", "desc": "Draw a sigil sphere in front of you and then leap backwards as it explodes, damaging and slowing enemies caught in it.", "tiers": ["Gain +25% Fire Rate and +25% Bullet Speed for 8s", "On Player Hit: +1 stamina restored and resets Air Jump/Dash limit", "Can be Recast within 4s"], "icon": "assets/abilities/disengaging-sigil.png"}, {"name": "Riposte", "key": "2", "desc": "Prepare to deflect all incoming ability and melee damage. On a successful deflection, briefly become invulnerable and gain the ability to dash to an enemy hero whose attack you deflected. Hitting them deals spirit damage, knocks them back, applies slow and prevents stamina usage. While deflecting, bullets are reflected back at the attacker.", "tiers": ["-9s Cooldown", "+100 Damage; +1.25s Debuff Duration", "Gain 75% Bullet, Spirit & Melee Lifesteal against the Riposte target for 13s"], "icon": "assets/abilities/riposte.png"}, {"name": "Flawless Advance", "key": "3", "desc": "Perform a series of lunges in any direction, delivering piercing stabs ahead of you. Hold your ability key to time your attacks, dealing more damage the longer it's held. Releasing your attack during the perfect window deals maximum damage.", "tiers": ["-12s Cooldown. Gain +60% Bullet Resist during lunge", "+65 Perfect Damage with improved Spirit scaling.", "Increased lunge speed & distance."], "icon": "assets/abilities/flawless-advance.png"}, {"name": "Itani Lo Sahn", "key": "4", "desc": "Charge up and perform a long range slash. Struck enemies cannot take action or heal and are stuck in slow motion. When this effect expires, they suffer devastating damage, dealing bonus damage against half-health enemies. While in slow motion, Apollo is invulnerable and enemies take reduced damage.", "tiers": ["+8m Dash Range", "-35s Cooldown", "+60% Bonus Damage"], "icon": "assets/abilities/itani-lo-sahn.png"}], "Baba": [{"name": "Threadsap", "key": "1", "desc": "Weave a scraggly thread that follows your crosshair before bursting along its path, dealing spirit damage and stealing enemy Spirit, increased in effectiveness for Baba. While holding stolen Spirit, Baba deals bonus spirit damage with every bullet.", "tiers": ["+8 Spirit Damage Per Bullet", "-12s Cooldown; +6s Debuff Duration", "+1 Charge; On Hit: Pull enemies 7m"], "icon": "assets/abilities/threadsap.png"}, {"name": "Granny Long Legs", "key": "2", "desc": "Your bench's legs extend, granting bonus move speed, higher jumps, Debuff Resistance and Melee Resistance. Light Melee: Perform a kick that knocks enemies back and deals spirit damage (26 + 0.32 spirit scaling). Heavy Melee: Perform a ground pound that applies knockup, slow, and deals spirit damage. Hold Crouch / slide to charge a high jump, release to jump.", "tiers": ["+2.5m Move Speed", "-7s Cooldown", "+15% Resists; +50% Melee Lifesteal"], "icon": "assets/abilities/granny-long-legs.png"}, {"name": "Baba's Brew", "key": "3", "desc": "Brew a pot of tea that applies a magical effect in an area when thrown, cycling over time in a random order between a soothing barrier, Silence, or scalding burn that deals spirit damage over time and reduces spirit resist. Press Zoom / alt-fire to pause or resume brewing.", "tiers": ["+3m Radius", "-14s Cooldown", "+33.33% Brew Effectiveness"], "icon": "assets/abilities/baba-s-brew.png"}, {"name": "Feed The Birds", "key": "4", "desc": "Cover targets in front of you with bread, adding a stacking slow. When the channel ends a flock of pigeons bombard the targets, dealing spirit damage and hexing each target into a pigeon, increasing in both damage and duration based on bread count.", "tiers": ["+5m Cast Range, +32% Max Slow", "-55s Cooldown", "+125 Max Damage, +1.5 Spirit Scaling, +0.5s Max Duration"], "icon": "assets/abilities/feed-the-birds.png"}], "Bebop": [{"name": "Exploding Uppercut", "key": "1", "desc": "Perform an uppercut dealing 63.01 melee damage that launches enemies into the air; on landing, deal 75 spirit damage in a 14m radius and apply -14% fire rate.", "tiers": ["-11s Cooldown", "On Hero Hit: Gain fast spin-up time, 2x weapon range and +30% weapon damage for 9s", "On Hero Hit: Set Grapple Arm cooldown to 0 and restores +18% of your missing health"], "icon": "assets/abilities/exploding-uppercut.png"}, {"name": "Sticky Bomb", "key": "2", "desc": "Attach a bomb that explodes after a delay, dealing spirit damage to nearby enemies. If the bomb hits or kills a hero, you gain permanent bonus damage on Sticky Bomb.", "tiers": ["-8s Cooldown", "+85 Damage", "On Cast: +5m Move Speed and +25% Debuff Resistance for 6s"], "icon": "assets/abilities/sticky-bomb.png"}, {"name": "Grapple Arm", "key": "3", "desc": "Launch out a mechanical hand that pulls the first character it hits, reeling them in. Grapple Arm can be used on allies.", "tiers": ["+20% weapon damage against victims for 6s", "+30m Cast Range", "-11.5s Cooldown"], "icon": "assets/abilities/grapple-arm.png"}, {"name": "Hyper Beam", "key": "4", "desc": "Channel a powerful torrent of energy that deals spirit damage and applies slow.", "tiers": ["-20s Cooldown", "+108 Damage Per Second", "Hyper Beam heals Bebop for 65% of its damage on Heroes. 20% on non-hero"], "icon": "assets/abilities/hyper-beam.png"}], "Billy": [{"name": "Bashdown", "key": "1", "desc": "Slam your bat into the ground dealing 45 melee damage and 35 spirit damage, knocking enemies up for 0.4s.", "tiers": ["-10s Cooldown", "+1 Charge and +2m Radius", "-3s Charge Time; Now deals 50% Heavy Melee Damage"], "icon": "assets/abilities/bashdown.png"}, {"name": "Rising Ram", "key": "2", "desc": "Charge head-first into an enemy and send them into the air along with Billy. Cooldown reduced by 50% on impact.", "tiers": ["On Impact: +25% Weapon Damage for 5s", "+0.3s Charge Duration", "-13s Cooldown; +20s Duration; +15% Max Health"], "icon": "assets/abilities/rising-ram.png"}, {"name": "Blasted", "key": "3", "desc": "Passive: Melee hits restore ammo and inflict wrecked on the victim for 7s. Active: Bullets are amplified against wrecked enemies. Using melee boosts max health and extends duration.", "tiers": ["While Blasted: +2.25m/s Move Speed", "+1 Bashdown Charge on use and +7% Wrecked Bullet Amp", "+50 Melee Bonus Health and increases spirit scaling"], "icon": "assets/abilities/blasted.png"}, {"name": "Chain Gang", "key": "4", "desc": "Chain nearby enemies to you. Chained enemies cannot use movement abilities and receive a heavy slow when they pull on the chain. After a delay, yank everyone towards Billy and deal spirit damage. The chain breaks if you lose line of sight for a short while.", "tiers": ["+40% Bullet Resist and +40% Spirit Resist", "-40s Cooldown", "+5m Range; +1.3s of Unstoppable Per Hero pulled in"], "icon": "assets/abilities/chain-gang.png"}], "Calico": [{"name": "Gloom Bombs", "key": "1", "desc": "Throw a cluster of bombs that detonate after a delay, dealing spirit damage. Enemies hit by multiple bombs take 65% damage.", "tiers": ["-3s Cooldown", "Per Bomb Touch: -6% Melee Resist for 6s", "+3 Bomb Count"], "icon": "assets/abilities/gloom-bombs.png"}, {"name": "Leaping Slash", "key": "2", "desc": "Dash forward before slashing all enemies in a circle, dealing melee damage. If the ability hits at least one hero, heal a small amount of health.", "tiers": ["+25 Heal Amount", "Heroes killed within 3s grant +200 souls", "+100 Damage & On Hero Hit: 60% Cooldown Refund"], "icon": "assets/abilities/leaping-slash.png"}, {"name": "Ava", "key": "3", "desc": "Turn to shadows and possess Ava. You gain bonus move speed that increases over time, and become hidden on the minimap. Taking damage from an enemy hero resets your bonus move speed and puts Ava on a brief cooldown.", "tiers": ["+15s Buff Duration", "+15 Health Regen & +40% Max Move Speed", "Gain Damage Amp over time, up to 18%. Lingers for 8s"], "icon": "assets/abilities/ava.png"}, {"name": "Return to Shadows", "key": "4", "desc": "Return to the shadows and explode after a 3s delay, dealing 150 spirit damage and gaining 20% move speed.", "tiers": ["-20s Cooldown", "+75 Damage and +20% Move Speed", "On Completion: Heal for 450 and refund all ability cooldowns"], "icon": "assets/abilities/return-to-shadows.png"}], "Celeste": [{"name": "Light Eater", "key": "1", "desc": "Blast enemies in a cone in front of you with a flare of light. Blasted enemies take spirit damage when attacked by Celeste and provides her spirit lifesteal.", "tiers": ["+15% Spirit Lifesteal", "-10s Cooldown and +3m Cast Range", "+22 Damage and Increased Spirit Scaling"], "icon": "assets/abilities/light-eater.png"}, {"name": "Dazzling Trick", "key": "2", "desc": "Surround yourself in a protective prism. If the barrier is destroyed, it silences nearby enemies and deals a portion of the barrier as damage.", "tiers": ["+3.5m Move Speed", "+70 Barrier and Increased Barrier Spirit Scaling", "+0.75 Silence Duration and -20s Cooldown. Allows Shining Wonder Bounce."], "icon": "assets/abilities/dazzling-trick.png"}, {"name": "Radiant Daggers", "key": "3", "desc": "Call down a beam of light from the sky. After a short duration, the beam will fully form, causing an explosion that deals spirit damage to all targets in the area. Celeste will receive a stacking buff that increases her spirit damage anytime this hits an enemy hero.", "tiers": ["+2 Charges", "-22s Cooldown, +70 Impact Damage and +5m Cast Range", "+9% Fire Rate per Stack; +5% Spirit Amp per Stack"], "icon": "assets/abilities/radiant-daggers.png"}, {"name": "Shining Wonder", "key": "4", "desc": "Launch a deadly orb of light that deals spirit damage and applies slow and reduces Dash Distance on impact. The orb then bounces to the enemies within range. If no target is found, the orb will linger for a short duration while continuing to look for targets. Prioritizes enemy heroes when picking targets.", "tiers": ["-14% Move Speed and -14% Dash Distance", "+90 Damage and Increased Spirit Scaling", "+6 Max Bounces and -30s Cooldown"], "icon": "assets/abilities/shining-wonder.png"}], "Deadman Danny": [{"name": "Strix Salvo", "key": "1", "desc": "Launch a salvo of spirit missiles that lodge into the ground along a line. The missiles explode after a delay or upon detecting an enemy, dealing spirit damage and marking the target. Shooting a marked enemy with a charged shot consumes a mark to deal bonus spirit damage and apply a fading slow. Hold and drag to select the angle.", "tiers": ["-12s Cooldown", "+30 Damage; +45 Marked Damage", "+2 Missiles, Longer Range, and Improved Spirit Scaling"], "icon": "assets/abilities/strix-salvo.png"}, {"name": "Chimera Mk1", "key": "2", "desc": "Hold Jump / mantle to fly, building up heat. When max heat is reached, your jetpack will begin to overheat. Overheating: After a short delay, dive to the ground. Upon impact, create an explosion that deals damage and launches you and nearby enemies. If no hero is hit, you stun yourself. Press Ability 2 to dive early. Cooling Down: After overheating, the jetpack cannot be used until it fully cools down. Slows affect you while airborne. You always explode on death.", "tiers": ["Heat vents faster while grounded", "On Hero Hit: Heal and take no self damage", "On Hero Hit: -50% Cooldown and +120 Spirit Damage"], "icon": "assets/abilities/chimera-mk1.png"}, {"name": "Jettison Fuel", "key": "3", "desc": "Spray fuel dealing 30 weapon damage per second and 35 spirit burst damage, reducing enemies' bullet resist by 15% for 7s.", "tiers": ["-8s Cooldown", "+60 Burst Damage; On Backblast Hit: +18% Fire Rate for 7s", "-10% Bullet Resist Shred; On Backblast Hit: Apply a Mark"], "icon": "assets/abilities/jettison-fuel.png"}, {"name": "Close The Deal", "key": "4", "desc": "Grab an enemy and give them a hands-on demonstration, flying high into the air before crashing back to the ground. You and the participant take spirit damage over time while falling and spirit damage upon impact. Damage is increased to enemies under 50% health.", "tiers": ["+90 Damage", "-35s Cooldown", "+0.5s Stun; +8 Damage / Meter"], "icon": "assets/abilities/close-the-deal.png"}], "The Doorman": [{"name": "Call Bell", "key": "1", "desc": "Throw out a call bell that deals spirit damage on impact. After a short delay it explodes, dealing additional spirit damage and causing affected enemies to suffer reduced weapon accuracy and movement slow. Can be shot to detonate early.", "tiers": ["+1 Charge", "+30 Impact Damage, +40 Explosion Damage", "+4.5m Radius, +26s Bell Lifetime, Improved Scaling"], "icon": "assets/abilities/call-bell.png"}, {"name": "Doorway", "key": "2", "desc": "Place two connected doors in the world. Players and most projectiles entering one door will exit out through the other. The doors will close at the end of the duration. The two doors must be placed within the doorway distance of each other.", "tiers": ["+20s Duration", "Grants a Barrier first time traveling through doors", "+30m Cast Range. +40m Doorway Distance and scales with Spirit Power."], "icon": "assets/abilities/doorway.png"}, {"name": "Luggage Cart", "key": "3", "desc": "Send out a Luggage Cart that deals spirit damage and pulls enemy heroes along its path. Can be alt cast with Alternate cast to target friendly heroes instead.", "tiers": ["+80 Cart Damage", "+25m Cast Range; +90 Damage on wall impact", "-18s Cooldown and 1.25s stun on wall impact"], "icon": "assets/abilities/luggage-cart.png"}, {"name": "Hotel Guest", "key": "4", "desc": "Send the target's physical body to be a guest at the Baroness Hotel. The guest is to promptly make their way to the exit elevator, where they'll be sent back to their original position. A stay at the Baroness Hotel is paid for in spirit damage. Failure to check-out on time costs additional spirit damage.", "tiers": ["1 Stamina Drain and -20 Cooldown", "+150 Damage; +1.5s Stun on Failure to Check Out", "Unstoppable while the Baroness is occupied; 15s Cooldown on Failure to Check Out."], "icon": "assets/abilities/hotel-guest.png"}], "Drifter": [{"name": "Rend", "key": "1", "desc": "Swipe at enemies in a cone ahead of you, dealing spirit damage. If the enemy is in close range, deal bonus melee damage.", "tiers": ["+40 Bonus Damage", "-8s Cooldown", "Deals 55% Heavy Melee Damage; Silences enemies for 2s if close range"], "icon": "assets/abilities/rend.png"}, {"name": "Stalker's Mark", "key": "2", "desc": "Send out a mark that bleeds the first target it hits, dealing spirit damage over time. While the enemy is bleeding you can re-activate Stalker's Mark to instantly appear behind their back.", "tiers": ["-8% Bullet Resist", "-10s Cooldown and +3s Duration", "+1.5% Bleed and -40% Incoming Healing"], "icon": "assets/abilities/stalker-s-mark.png"}, {"name": "Bloodscent", "key": "3", "desc": "Isolated heroes leave a trail as they move, and emit their heartbeat from afar. You deal amplified damage against isolated heroes, and when isolated heroes die nearby you gain permanent weapon damage.", "tiers": ["+3m/s Move Speed when around an isolated enemy hero", "On isolated hero death: Heal 24% of your missing health and restores 2 Stamina", "+12% Amplified Damage"], "icon": "assets/abilities/bloodscent.png"}, {"name": "Eternal Night", "key": "4", "desc": "Surround nearby enemy heroes in darkness, severely limiting their vision of other units. Affected enemies are briefly revealed to you and are considered isolated for the duration. You gain bonus sprint speed.", "tiers": ["+10m Sprint Speed", "-40s Cooldown", "+2.75s Duration and +1 Max Target."], "icon": "assets/abilities/eternal-night.png"}], "Dynamo": [{"name": "Kinetic Pulse", "key": "1", "desc": "Release an energy pulse that travels along the ground, dealing spirit damage and applying knockup.", "tiers": ["+1 Charge", "On Hit: -15% Bullet Resist and -24% Move Speed for 4s", "+135 Damage and +20m Cast Range"], "icon": "assets/abilities/kinetic-pulse.png"}, {"name": "Quantum Entanglement", "key": "2", "desc": "Briefly become untargetable while teleporting to the target location. Restores stamina upon use. Alternate cast: Bring nearby allies with you.", "tiers": ["+6m Cast Range", "-6s Cooldown", "Reduces non-ult debuffs by 50%; Replenishes 1 Charge"], "icon": "assets/abilities/quantum-entanglement.png"}, {"name": "Rejuvenating Aurora", "key": "3", "desc": "While channeling, restore health over time to you and any allies nearby. You can dash and melee without breaking the channel.", "tiers": ["Aura provides +4m Move Speed during channel", "-20s Cooldown and +1s Duration", "Full move and ability use and additionally heals +2.5% of Max Health per second"], "icon": "assets/abilities/rejuvenating-aurora.png"}, {"name": "Singularity", "key": "4", "desc": "Create a singularity in your hands, dealing spirit damage over time, applying stun, and pulling in nearby enemies.", "tiers": ["+2m Singularity Radius", "+0.75s Channel Duration", "+6% Max Health as Damage"], "icon": "assets/abilities/singularity.png"}], "Graves": [{"name": "Jar of Dead", "key": "1", "desc": "Passive: Collect death when anything dies nearby and store it in your Jar of Dead. Active: Throw a jar to summon Deadheads that repeatedly deal spirit damage to enemies. Deadheads follow you instead if there's no nearby enemies, and prioritize the target of your weapon.", "tiers": ["Collecting death heals 5 health per pickup", "On Hit: Apply 24% Slow for 1s", "+2 Deadheads; +4s Deadhead Lifetime"], "icon": "assets/abilities/jar-of-dead.png"}, {"name": "Grasping Hands", "key": "2", "desc": "Unearth a line of grasping hands, summoning a Ghoul and leaving behind a rift. Enemies who pass through take spirit damage and receive immobilize. Alt-Cast Alternate cast rotates the orientation of the wall.", "tiers": ["+2s Duration", "+90 Damage and +10m Wall Length", "+1 Ghouls Raised; -14s Cooldown; +0.75s Immobilize Duration"], "icon": "assets/abilities/grasping-hands.png"}, {"name": "Essence Theft", "key": "3", "desc": "Your weapon steals up to 25% of enemies' max weapon damage and 10% of their max spirit resist over 4s, affecting up to 3 targets.", "tiers": ["+5% Max Spirit Resist Stolen", "+20% Max Weapon Damage Stolen", "+1 Max Steal Targets; All Summons now apply Essence Theft"], "icon": "assets/abilities/essence-theft.png"}, {"name": "Borrowed Decree", "key": "4", "desc": "Active: Create a gravestone at a target location that summons Ghouls over time. Enemies can destroy the gravestone with two heavy melees.", "tiers": ["+25% Ghoul Speed; -15s Cooldown", "+10s Duration", "On Death: Deal +5% Current Health as Damage; -0.3s Time To Spawn"], "icon": "assets/abilities/borrowed-decree.png"}], "Grey Talon": [{"name": "Charged Shot", "key": "1", "desc": "Charge up a powerful shot that pierces through enemies. Hold Ability 1 or Fire to hold the shot.", "tiers": ["+1 Charges", "+54 Damage and -2s Charge Delay", "Improved damage scaling; Ricochets once off walls, floors, and ceilings"], "icon": "assets/abilities/charged-shot.png"}, {"name": "Rain of Arrows", "key": "2", "desc": "Launches you high in the air, allowing you to glide slowly. While airborne, you gain Weapon Damage and multishot on your weapon. Alternate cast for reduced jump height. Press Jump / mantle to cancel the glide.", "tiers": ["While airborne, +3 Weapon Damage and weapon damage applies 24% movement slow for 1.5s", "-12s Cooldown", "While airborne, +30% Bullet Lifesteal, +30% Spirit Lifesteal and +30% Bullet Evasion"], "icon": "assets/abilities/rain-of-arrows.png"}, {"name": "Spirit Snare", "key": "3", "desc": "Throw out a trap that begins to arm itself. Once armed, the trap will trigger when an enemy enters its radius, applying Curse and Movement Slow that interrupts, Silences, Disarms, and prevents item usage. Hit the trap with a Charged Shot to detonate early with increased radius.", "tiers": ["-20s Cooldown", "Applies -15% Bullet Resist for 10s", "+1s Curse Duration and +1.5m Radius"], "icon": "assets/abilities/spirit-snare.png"}, {"name": "Guided Owl", "key": "4", "desc": "After 1.5s cast time, launch a spirit owl that you control and which explodes on impact, damaging and stunning enemies. Hold Move forward to accelerate the owl. Press Jump / mantle to release control. Gain permanent Spirit Power for each enemy hero killed with Guided Owl.", "tiers": ["+85 Damage", "-40s Cooldown", "After hit, kills enemies that are below 22% Health"], "icon": "assets/abilities/guided-owl.png"}], "Haze": [{"name": "Sleep Dagger", "key": "1", "desc": "Throw a dagger that damages and sleeps the target. Sleeping targets wake up shortly after being damaged. Throwing a Dagger does not break your invisibility. Sleep Dagger does not interrupt enemies' channeling abilities.", "tiers": ["-10% Bullet Resist Reduction for 6s on wake-up", "+1s Sleep Duration", "Applies 15 Fixation Stacks; -17s Cooldown; -40% Move and Dash Speed for 3s on wake-up"], "icon": "assets/abilities/sleep-dagger.png"}, {"name": "Smoke Bomb", "key": "2", "desc": "Fade out of sight, becoming invisible and gaining sprint speed. Attacking removes invisibility, but using items does not. Close enemies can see through your invisibility.", "tiers": ["+7m Invis Sprint Speed", "Enable 2 Ability Charges", "Dispels non-ult debuffs; Grants +50% Bullet Lifesteal for 5s"], "icon": "assets/abilities/smoke-bomb.png"}, {"name": "Fixation", "key": "3", "desc": "Shooting a target increases your bullet damage on that target. Gain one stack per bullet hit, three if the hit is a headshot.", "tiers": ["40 Spirit damage and 12% slow for 2s to target every 20 stacks", "+40 Max Stacks and +5s Duration", "+0.11/ per Stack; Scales with Weapon Damage"], "icon": "assets/abilities/fixation.png"}, {"name": "Bullet Dance", "key": "4", "desc": "Enter a flurry, firing your weapon at nearby enemies with perfect accuracy and added Bullet Damage.", "tiers": ["+7 Weapon Damage, +10% Fire Rate, +3m Movespeed, +40% Evasion, -65s Cooldown"], "icon": "assets/abilities/bullet-dance.png"}], "Holliday": [{"name": "Powder Keg", "key": "1", "desc": "Throw a barrel that explodes after a delay, dealing spirit damage, setting enemies on fire and applying knockup. The barrel can be detonated early by being shot, melee'd, or detonated by another barrel. The burn stacks, so overlapping barrels burn for their combined damage. Can be Alt-Cast to place the barrel in front of Holliday.", "tiers": ["-10s Cooldown; +1 Charges", "+40 Impact Damage; +13.3333 Burn Damage per Second", "-5s Charge Time; Improved Spirit Scaling"], "icon": "assets/abilities/powder-keg.png"}, {"name": "Bounce Pad", "key": "2", "desc": "Drop a bounce pad in the world that launches any hero. You explode on landing, dealing damage to any nearby enemies. The explosion can only occur once per person per Bounce Pad.", "tiers": ["-10s Cooldown", "You and allies gain a +4m/s move speed bonus for 4s on landing", "+0.7s Stomp Stun"], "icon": "assets/abilities/bounce-pad.png"}, {"name": "Crackshot", "key": "3", "desc": "Headshots deal bonus Damage and applies a Fading Move Speed penalty. This effect can only occur when off cooldown. Cooldown is reduced by 50% on NPC hits. Crackshot ignores range damage fall-off and does not apply to objectives.", "tiers": ["-20% Fading Move Speed", "+49.5 Damage and -6% Bullet Resist for 5s", "-6s Cooldown on Hero Headshots. -3s on NPC Headshots"], "icon": "assets/abilities/crackshot.png"}, {"name": "Spirit Lasso", "key": "4", "desc": "Throw out your lasso, dealing spirit damage, pulling, and applying stun. Using a Bounce Pad extends the duration of Spirit Lasso.", "tiers": ["+80 Damage", "+0.75s Duration", "-40s Cooldown"], "icon": "assets/abilities/spirit-lasso.png"}], "Infernus": [{"name": "Napalm", "key": "1", "desc": "Spew an incendiary mixture, dealing spirit damage, applying slow, and coating targets in napalm.", "tiers": ["+1 Charges", "Napalm Effect: +20% Lifesteal", "Napalm Effect: +17% Damage Taken and -33% Healing"], "icon": "assets/abilities/napalm.png"}, {"name": "Flame Dash", "key": "2", "desc": "Dash forward at a max speed of 20m/s, leaving a 4.5m-wide trail for 4s that deals 30 spirit damage per second, with 50% slow resistance.", "tiers": ["-12s Cooldown", "+1s Trail Duration and +20 DPS", "Enable 2 Ability Charges with 14s Recharge time"], "icon": "assets/abilities/flame-dash.png"}, {"name": "Afterburn", "key": "3", "desc": "Weapon hits build up a burning effect, dealing spirit damage over time. Abilities refresh to the base burn duration and weapon hits extend it.", "tiers": ["+16 Damage Per Second", "Burn Effect: -35% Spirit Damage", "+3s Max Burn Duration"], "icon": "assets/abilities/afterburn.png"}, {"name": "Concussive Combustion", "key": "4", "desc": "Become a living bomb, dealing spirit damage and applying stun to all nearby enemies after a delay. Once cast, Concussive Combustion cannot be interrupted.", "tiers": ["+100 Damage", "-65s Cooldown and +100% Explosion Lifesteal", "+0.9s Stun Duration and +10m Radius; Increased Spirit Scaling"], "icon": "assets/abilities/concussive-combustion.png"}], "Ivy": [{"name": "Entangling Thorns", "key": "1", "desc": "Summon a patch of choking thorns that damages and slows enemies in its radius.", "tiers": ["+1 Charges", "+2m Radius and increased DPS Spirit scaling", "Enemies caught in thorns for 2s are Immobilized for +1.6s"], "icon": "assets/abilities/entangling-thorns.png"}, {"name": "Kudzu Connection", "key": "2", "desc": "Connect with a nearby ally to gain bonuses, replicated healing, and ignore the move speed penalty while shooting. Receive 50% of Bonuses with no connection. Connection requires line of sight.", "tiers": ["+2m Move Speed", "+8% Fire Rate and +8% Bullet Lifesteal", "Ability is always active"], "icon": "assets/abilities/kudzu-connection.png"}, {"name": "Stone Form", "key": "3", "desc": "Turn yourself into impervious stone and smash into the ground, stunning and damaging enemies nearby. Heals you for a percentage of your max health.", "tiers": ["+6% Max Health Heal", "+0.75s Stun Duration", "-25s Cooldown and increased Damage spirit scaling"], "icon": "assets/abilities/stone-form.png"}, {"name": "Air Drop", "key": "4", "desc": "Grab an ally and take flight with them. Drop your ally to cause an explosion, dealing spirit damage. You and your ally gain increased Outgoing Damage when flying ends. Cooldown reduced by 30% when used on allies. Taking damage briefly disables using the ability. While lifted, your ally cannot attack and deals -20% damage.", "tiers": ["+32% Slow for 3s on enemies hit", "On Fly End : 300 Barrier to Ivy and ally that scales with Spirit", "Silence for 3s on enemies hit.; Increases damage and barrier scaling."], "icon": "assets/abilities/air-drop.png"}], "Kelvin": [{"name": "Frost Grenade", "key": "1", "desc": "Throw a grenade that explodes in a cloud of freezing ice that heals allies and applies spirit damage and move speed reduction to enemies.", "tiers": ["+30 Damage and +30 Heal Amount", "-10 Cooldown and debuff now freezes Stamina Regen", "+2m Radius. Damage and Heal Spirit Scaling increased."], "icon": "assets/abilities/frost-grenade.png"}, {"name": "Ice Path", "key": "2", "desc": "Kelvin creates a floating trail of ice and snow that gives movement bonuses to him and his allies. Kelvin gains 60% slow resistance for the duration. Enemies can also walk on the floating trail. Press Dash / Crouch / slide to travel up or down while in Ice Path.", "tiers": ["+2m Move Speed and +35% Bullet Resist for Kelvin while on Ice Path", "-25s Cooldown", "+30% Spirit and +20 Spirit for Kelvin while on Ice Path"], "icon": "assets/abilities/ice-path.png"}, {"name": "Arctic Beam", "key": "3", "desc": "Shoot freezing cold energy out in front of you, damaging targets and progressively reducing their movement and fire rate the longer you sustain the beam on them. Damage and slows ramp from 25% to full over the first 2.5s of beam contact. You have reduced move speed while using Arctic Beam. The beam may also claim Souls.", "tiers": ["-20% to Fire Rate and Move Speed", "+20 DPS and increased Spirit Scaling", "-13s Cooldown and Fires 2 additional Arctic Beams within 10m of the last target hit."], "icon": "assets/abilities/arctic-beam.png"}, {"name": "Frozen Shelter", "key": "4", "desc": "Target yourself or a Hero to freeze the air and create an impenetrable dome around them. While in the dome, allies gain rapid regeneration and enemies are slowed. Objectives become Invulnerable and Frozen under Frozen Shelter", "tiers": ["-30s Cooldown", "+1.5s Duration", "Applies -20% Fire Rate; Purges non-ult debuffs for you and your allies.; +75 Health Regen and increased Spirit Scaling"], "icon": "assets/abilities/frozen-shelter.png"}], "Lady Geist": [{"name": "Essence Bomb", "key": "1", "desc": "Sacrifice some of your health to launch a bomb that deals damage after a brief arm time. Self damage type is Spirit and can be mitigated.", "tiers": ["-5s Cooldown", "+2m Radius and +45 Damage.", "Bombs leave a toxic mess on the ground, dealing 30% of the original damage per second, for 6s."], "icon": "assets/abilities/essence-bomb.png"}, {"name": "Life Drain", "key": "2", "desc": "Create a tether that drains enemy health over time and heals you. Target must be in line of sight and within max range to drain. You can shoot and use other abilities during the drain, but your move speed is reduced. Alternate cast to give health to friendly Heroes.", "tiers": ["+13 Damage Per Second", "+2.5s Duration", "Enables and Grants +2 Charges. Increases spirit scaling."], "icon": "assets/abilities/life-drain.png"}, {"name": "Malice", "key": "3", "desc": "Sacrifice some of your health to launch blood shards that apply a stack of Malice. Each stack slows the victim and increases the damage they take from you. The slow effect decreases over time.", "tiers": ["-3s Cooldown", "+25.2 Damage and +4 Blood Shards", "+8% Damage Amp"], "icon": "assets/abilities/malice.png"}, {"name": "Soul Exchange", "key": "4", "desc": "Swaps health levels with an enemy target. There is a minimum health percentage that enemies can be brought down to and a minimum amount of health received based on victims current health.", "tiers": ["-50s Cooldown", "Silence enemies within 25m for 3s", "On cast, +60 Spirit Power, +40% Fire Rate and +50% Spirit Resistance for 8s."], "icon": "assets/abilities/soul-exchange.png"}], "Lash": [{"name": "Ground Strike", "key": "1", "desc": "Stomp the ground beneath you, damaging enemies in front of you. If you perform Ground Strike while airborne, you quickly dive towards the ground. Damage grows slower after 25m.", "tiers": ["-10s Cooldown", "Struck enemies are knocked up and slowed by 40% for 3s", "Damage Per Meter +120% and improved scaling"], "icon": "assets/abilities/ground-strike.png"}, {"name": "Grapple", "key": "2", "desc": "Pull yourself through the air toward a target. Using Grapple also resets your limit of air jumps and dashes.", "tiers": ["-17s Cooldown", "+20m Cast Range and gain +7 Weapon Damage for 6s", "+1 Charges; OnCast : +1 Stamina and +60% Air Control; +4m Jump Velocity"], "icon": "assets/abilities/grapple.png"}, {"name": "Flog", "key": "3", "desc": "Strike enemies in front of you with your whip, healing for a portion of the damage dealt.", "tiers": ["Apply -28% Move speed for 3s; Apply -30% Fire Rate", "-16s Cooldown; +80 Damage", "+25 Attack angle; +15% Heal"], "icon": "assets/abilities/flog.png"}, {"name": "Death Slam", "key": "4", "desc": "Focus on enemies to connect whips to them. After channeling, connected enemies are lifted and stunned then slammed into the ground. Your victims and any enemies in the landing zone will be damaged and slowed. Press Fire to throw connected enemies early. Enemies that are not in line of sight or go out of range during the latch time will not be grabbed.", "tiers": ["+12m Max Throw Distance", "-35s Cooldown", "Stun enemies in Radius for 1.2s; +6m Cast Range"], "icon": "assets/abilities/death-slam.png"}], "McGinnis": [{"name": "Mini Turret", "key": "1", "desc": "Deploy a turret that shoots enemies, dealing spirit damage over time. The turret expires after a limited lifetime. Turrets deal reduced damage to troopers and objectives.", "tiers": ["+10 Turret DPS and +10m Attack Range", "+2 Charges", "+25% Turret Fire Rate and +12s Turret Lifetime"], "icon": "assets/abilities/mini-turret.png"}, {"name": "Medicinal Specter", "key": "2", "desc": "Deploy a spirit that provides healing to nearby allies.", "tiers": ["+1.5s Duration", "-20s Cooldown and provides +100% Stamina Recovery", "+2% Max HP Regen; +3m Heal Radius; +40% Spirit Resist"], "icon": "assets/abilities/medicinal-specter.png"}, {"name": "Spectral Wall", "key": "3", "desc": "Cast a wall that applies slow on enemies it passes through. Erupt the wall to divide the terrain in half and damage nearby enemies. After casting, press Fire or Ability 3 to erupt the wall early. Can be Destroyed with Melee Attacks", "tiers": ["Amplifies McGinnis's damage by +20% on hit enemies for 7s", "-20s Cooldown and +2s Duration", "Deploy 2 Mini Turrets near the wall for 8s; +24% Slow"], "icon": "assets/abilities/spectral-wall.png"}, {"name": "Heavy Barrage", "key": "4", "desc": "Unleashes a volley of rockets that home in on a targeted location. McGinnis is slowed and is still able to use stamina.", "tiers": ["Applies 24% movement and dash slow for 1s", "-45s Cooldown and +6s Duration", "+2m Radius and +15 Damage per Rocket with increased spirit scaling"], "icon": "assets/abilities/heavy-barrage.png"}], "Mina": [{"name": "Rake", "key": "1", "desc": "Active: Slash with your umbrella, dealing spirit damage, increasing with their missing health. Receive a heal for every target killed. Passive: Holding Zoom / alt-fire causes you to briefly float. Rake executes non-heroes below 60 health.", "tiers": ["+60 Damage", "+30 Heal per Kill", "-8s Cooldown; +7% Missing health damage and increased Heal per Kill Spirit scaling"], "icon": "assets/abilities/rake.png"}, {"name": "Sanguine Retreat", "key": "2", "desc": "Briefly disperse, becoming untargetable and flying to a target location. Can be recast within a brief window.", "tiers": ["On Cast: Gain +25% Fire Rate for 8s and add 8 bullets", "-10s Cooldown", "+1 Recast; +3m Range"], "icon": "assets/abilities/sanguine-retreat.png"}, {"name": "Love Bites", "key": "3", "desc": "Your bullets apply additional spirit damage. Dealing damage with your abilities builds up to a vicious bite, dealing a burst of bonus spirit damage. Love Bites has a unique cooldown per target.", "tiers": ["On Proc: +24% Slow for 3s", "+3 Spirit Damage per Bullet & +45 Bonus Damage with increased Spirit scaling", "-5 Cooldown; On Proc: +25% Fire Rate for 5s"], "icon": "assets/abilities/love-bites.png"}, {"name": "Nox Nostra", "key": "4", "desc": "Active: Unleash a cloud of bats that seek out targets, each dealing spirit damage and applying Silence. Passive: Triggering Love Bites against heroes permanently increases the number of bats released.", "tiers": ["+1.9 Damage", "-45s Cooldown", "On Hit: Deal +0.5% Current Health as Damage"], "icon": "assets/abilities/nox-nostra.png"}], "Mirage": [{"name": "Fire Scarabs", "key": "1", "desc": "Infest an enemy with fire scarabs, stealing life from them and causing them to deal reduced damage.", "tiers": ["+7 Damage Per Second", "+1 Charge", "+2s Duration; -15% Damage Penalty; Increased Spirit scaling"], "icon": "assets/abilities/fire-scarabs.png"}, {"name": "Dust Devil", "key": "2", "desc": "Transform yourself into a whirlwind that travels forward, damaging enemies, slowing their move speed and lifting them up in the air. After emerging from the tornado you gain bullet evasion.", "tiers": ["+60 Damage, -12s Cooldown, +30% Evasion, Recast within 6s., Increases spirit scaling."], "icon": "assets/abilities/dust-devil.png"}, {"name": "Djinn's Mark", "key": "3", "desc": "Passive: Your shots apply a Djinn Mark on the target. When the mark expires or is consumed, it deals spirit damage and the target is briefly revealed on the map. Each added mark doubles the current damage. There is a per target Cooldown for applying additional marks. Active: Consume all Djinn Marks to deal their damage now.", "tiers": ["On Proc: Apply a fading 48% Slow for 0.8s", "+20 Base Damage and +3s Multiplier Duration", "-0.75s Cooldown; +1 Max Marks; Stun Victim for 0.5s on Max Marks"], "icon": "assets/abilities/djinn-s-mark.png"}, {"name": "Traveler", "key": "4", "desc": "Target a location on the minimap. After a brief wait, teleport to that location. Taking damage or being Stunned, Immobilized, put to Sleep or Movement Silenced during the wait period causes the teleport to be interrupted. After teleporting, gain a Barrier. Alternate cast to target your base's healing area.", "tiers": ["+3m Move Speed and +20% Fire Rate", "-65s Cooldown", "Cannot be interrupted by damage; Barrier gains Spirit Scaling"], "icon": "assets/abilities/traveler.png"}], "Mo & Krill": [{"name": "Scorn", "key": "1", "desc": "Deal damage to nearby enemies and heal yourself based on the damage done. Heal is stronger against enemy heroes.", "tiers": ["+30 Damage", "-5s Cooldown", "+1m Radius; Adds a debuff to enemies that lets Mo & Krill deal +15% Damage to them. Stacks and lasts 16s."], "icon": "assets/abilities/scorn.png"}, {"name": "Burrow", "key": "2", "desc": "Burrow underground, moving faster, and gaining spirit and bullet armor. Damage from enemy heroes will reduce the speed bonus. When you jump out, deal spirit damage, slow, and knockup.", "tiers": ["+45 Spin DPS", "+4s Burrow time and +2m radius", "-20 Cooldown and +4m/s Move Speed"], "icon": "assets/abilities/burrow.png"}, {"name": "Sand Blast", "key": "3", "desc": "Spray sand that disarms enemies in front of you and deals damage.", "tiers": ["+45 Damage and +5m Range", "Slow targets by -28% and reduces dash distances by -28%", "+1.5s Duration and -25 Cooldown"], "icon": "assets/abilities/sand-blast.png"}, {"name": "Combo", "key": "4", "desc": "Hold the target in place, stunning them and dealing damage during the channel. If they die during, or within 3 seconds of Combo ending, you permanently gain max health.", "tiers": ["+100% lifesteal", "-30s Cooldown and +50% Bullet Resist", "+0.7s Duration and +35 Damage Per Second and increased scaling"], "icon": "assets/abilities/combo.png"}], "Nurse Harrow": [{"name": "Leech Therapy", "key": "1", "desc": "Throw a jar of leeches that attach to enemies, dealing spirit damage over time and eating away at the duration of enemy buffs. Harrow can pick up leeches after they finish feeding, healing her for the health drained and permanently granting regeneration and fire rate. 25% of your leech stacks are lost on death.", "tiers": ["Leeches drain stamina and restore it to you on pickup", "-10s Cooldown; +4 Spirit Power Per Leech", "+1m Radius; +0.3 Spirit Scaling; +8 Max Leech Stacks"], "icon": "assets/abilities/leech-therapy.png"}, {"name": "Wretched Vapors", "key": "2", "desc": "Crack open a vial to release an ethereal vapor onto yourself or an ally that causes a rush, then a crash. Specter Rush: While it lasts, increases the speed of all actions and temporarily numbs all incoming damage creating looming specters. Specter Crash: When the vapors wear off, all actions are slower and any remaining specters deal their delayed damage plus extra damage. Incoming healing will prioritize removing specters first, preventing them from dealing damage.", "tiers": ["-15s Cooldown; +7m Cast Range", "+1s Duration; +20% Incoming Healing", "+20% Rush Speed; Dispels non-ult debuffs"], "icon": "assets/abilities/wretched-vapors.png"}, {"name": "Healing Needles", "key": "3", "desc": "Load your weapon with a full clip of syringes that heal allies. Dealing damage recovers charges, and each leech you have collected slowly restores them. Reloading spends a charge for a fresh clip. Unused syringes are refunded as a partial charge. Recast to put them away.", "tiers": ["+1 Max Charge", "+16 Heal Per Shot; Shots restore 0.6 stamina", "+0.4 Spirit Scaling; Shots extend non-ultimate buff durations by 6%, up to their max duration"], "icon": "assets/abilities/healing-needles.png"}, {"name": "Lurking Terrors", "key": "4", "desc": "Open your bag and reveal the horrors you carry inside, dealing spirit damage over time to enemies in front of you. Enemies looking at you build up terror and cannot use stamina or movement abilities. At max terror, they flee in fear away from you. Each leech you have collected adds fear duration. Enemies facing away from you take 50% damage unless feared.", "tiers": ["-50s Cooldown", "-20% Move Speed and Fire Rate; +30 DPS", "+3s Channel Time; +0.5 Spirit Scaling; Takes 50% Reduced Damage while channeling"], "icon": "assets/abilities/lurking-terrors.png"}], "Paige": [{"name": "Bookwyrm", "key": "1", "desc": "Conjure a dragon that appears at the target location before flying forward, dealing spirit damage and leaving a burning path in its trail.", "tiers": ["-12s Cooldown", "+1 Charge; +2s Trail Duration; +1m Radius", "+12m Travel Range; +100 Damage; +30 DPS"], "icon": "assets/abilities/bookwyrm.png"}, {"name": "Plot Armor", "key": "2", "desc": "Grant an ally a barrier. While the barrier holds, they gain bonus weapon damage.", "tiers": ["On Barrier: +14% Fire Rate", "+100 Barrier and +2s Duration", "Affects up to 2 additional allies.; Increases barrier scaling."], "icon": "assets/abilities/plot-armor.png"}, {"name": "Captivating Read", "key": "3", "desc": "Target an area with latent magic, applying slow. The magic detonates after a delay, dealing spirit damage and applying immobilize.", "tiers": ["-14s Cooldown", "+1s Immobilize Duration", "+2m Radius; On Hit: Reduce Spirit Resist by -18% for 6s"], "icon": "assets/abilities/captivating-read.png"}, {"name": "Rallying Charge", "key": "4", "desc": "Release a wave of spectral knights and steeds that charge across the entire city, healing allies and dealing spirit damage to enemies. The strength of the heal and spirit damage is amplified as the knights travel further.", "tiers": ["+150 Heal Amount", "Increase width by +4 Steeds; -45 Cooldown", "+160 Damage; +0.5s Stun Duration; +70% Max Amp"], "icon": "assets/abilities/rallying-charge.png"}], "Paradox": [{"name": "Pulse Grenade", "key": "1", "desc": "Throw a grenade that begins pulsing when it lands. Each pulse expands the radius and applies spirit damage, time slow, and stacking increased damage for Paradox against the victim.", "tiers": ["-12s Cooldown", "+20 Pulse Damage and increased Spirit scaling", "+4% Damage Amp and +1.6s Duration"], "icon": "assets/abilities/pulse-grenade.png"}, {"name": "Time Wall", "key": "2", "desc": "Create a time warping wall that stops time for all enemy projectiles and bullets that touch it and increases the speed and damage of friendly bullets. Enemies that touch the wall will be briefly slowed.", "tiers": ["+3.5s Duration; +3m Width; +1m Height", "Silences enemies for 2.3s; +35% Weapon Damage", "+2 Ability Charges"], "icon": "assets/abilities/time-wall.png"}, {"name": "Kinetic Carbine", "key": "3", "desc": "Charge up a powerful shot of time energy, dealing spirit damage and applying a Time-Stop to enemies hit. The damage dealt increases with weapon damage. Move speed is increased while charging. While in the air and charging, Zoom / alt-fire to timeslow your movement.", "tiers": ["+0.4s Max Time-Stop", "-12s Cooldown; Increases Speed Scaling", "+2s Charge Hold Duration and +40% Damage Scaling"], "icon": "assets/abilities/kinetic-carbine.png"}, {"name": "Paradoxical Swap", "key": "4", "desc": "Fire a projectile that swaps your position with the target enemy hero.", "tiers": ["200 Barrier for 8s. Barrier scales with Spirit", "-30s Cooldown and +13m Cast Range", "Swaps all enemies within 7m of hit target and +10% Max Health Damage"], "icon": "assets/abilities/paradoxical-swap.png"}], "Pocket": [{"name": "Barrage", "key": "1", "desc": "Channel to start launching projectiles that deal spirit damage and apply slow around their impact point. Projectiles that hit a hero grant Pocket increased damage that stacks. Casting while airborne will cause Pocket to float. Casting AirDash or Flying Cloak will not cancel Barrage.", "tiers": ["+16 Damage Per Projectile", "-16s Cooldown", "+4% Amp Per Stack and 3m Radius"], "icon": "assets/abilities/barrage.png"}, {"name": "Flying Cloak", "key": "2", "desc": "Launch a sentient cloak that travels forward and damages enemies. You can press Ability 2 to teleport to its location.", "tiers": ["+70 Damage", "+5 Weapon Damage for 6s", "+1.6s Lifetime and -10s Cooldown."], "icon": "assets/abilities/flying-cloak.png"}, {"name": "Enchanter's Satchel", "key": "3", "desc": "Escape into your suitcase. When the duration ends, deal spirit damage to nearby enemies. Duration can be ended early by performing any action.", "tiers": ["-5s Cooldown", "+90 Damage", "+1.5s Duration; +4m Radius; -32% Move Speed and Fire Rate for 4s"], "icon": "assets/abilities/enchanter-s-satchel.png"}, {"name": "Affliction", "key": "4", "desc": "Applies spirit damage over time to enemies nearby. Affliction's damage is non-lethal and does not apply item procs.", "tiers": ["-35s Cooldown", "+3s Duration and +4m Radius", "Prevents all healing; +13 DPS with increased Spirit scaling"], "icon": "assets/abilities/affliction.png"}], "Rat King": [{"name": "Scrap Grenade", "key": "1", "desc": "Throw a grenade of scrap that detonates multiple times, dealing bullet damage and applying slow. The grenade can be meleed to knock it away. The final detonation has a longer fuse but increased detonation radius, deals increased bullet damage and applies a stronger slow.", "tiers": ["-8s Cooldown", "+60 Detonation Damage", "Add an additional final Bigger Detonation"], "icon": "assets/abilities/scrap-grenade.png"}, {"name": "Rat Swarm", "key": "2", "desc": "Call forth a swarm of rats that leap onto enemies, dealing spirit damage over time and reducing their bullet resist with every bite. The more rats are attached, the faster they will bite the target. Enemies can have multiple rats attached, but can shake off a rat early by performing a ground or air dash.", "tiers": ["+1 Charges", "Increased Swarm Size; +4s Debuff Duration", "+8 Damage and -1% Bullet Resist per Bite"], "icon": "assets/abilities/rat-swarm.png"}, {"name": "Royal Pestments", "key": "3", "desc": "Adorn scrappy armor, gaining barrier based on your max health. As long as the armor holds, bullets have a chance to be deflected back towards the attacker. The barrier does not benefit from resists.", "tiers": ["+4s Duration", "-8s Cooldown; +20% Bullet Return Chance", "Reduce all damage to a max of 250; +10% Max Health as Barrier"], "icon": "assets/abilities/royal-pestments.png"}, {"name": "Rule, Ratannia!", "key": "4", "desc": "Charge up and summon the banner of Ratannia, granting all nearby allies increased move speed, immunity from slows, and reduced incoming damage while near the banner. Slam the banner into the ground causing the sewers below to violently erupt, dealing bullet damage while applying knockup and slow to all enemies in the area. Rats will swarm out of the sewers, applying Rat Swarm to enemies they hit.", "tiers": ["+2m Move Speed; -25s Cooldown", "+5s Flag Duration; +8m Radius", "+150 Damage and +10% Damage Reduction"], "icon": "assets/abilities/rule-ratannia.png"}], "Rem": [{"name": "Pillow Toss", "key": "1", "desc": "Throw your trusty pillow inflicting spirit damage and heavy knockback. Landing hits reduces the cooldown of your other abilities.", "tiers": ["-7s Cooldown", "+2m Radius and applies -35% Fire Rate", "+100 Damage and +1 Charge"], "icon": "assets/abilities/pillow-toss.png"}, {"name": "Tag Along", "key": "2", "desc": "Jump to an ally and nap alongside them. Both you and the ally receive a burst heal based on missing health followed by lingering regeneration. Hop between allies with Ability 2 to apply the heal, once per ally. You are knocked off if stunned by an ultimate ability. You can use items and all self-casts target your ally instead.", "tiers": ["-8s Cooldown", "35% Bonus Item Range, Duration, and Barrier Effectiveness while napping", "+15% Spirit Power and +35 Spirit Power while napping and for 10s after napping; Improved Spirit Scaling"], "icon": "assets/abilities/tag-along.png"}, {"name": "Lil Helpers", "key": "3", "desc": "Signal a Helper to lend a hand. They can collect boxes, do Sinner's Sacrifices, or be sent to support allies and troopers. Follow a hero: Provides a short burst of spirit resist and fading move speed. Follow a trooper: Provides healing, damage, resists, and allows tagging along. When no hero is around, souls from trooper kills are split amongst the team. Can be cast during Tag Along. Helpers will take a nap for 15.1s after following someone.", "tiers": ["+1 Helper; +1.5m/s Move Speed", "+1 Helper; +15% Trooper Damage and Resist", "+1 Helper; +15% Spirit Resist"], "icon": "assets/abilities/lil-helpers.png"}, {"name": "Naptime", "key": "4", "desc": "Cast your gaze forward, piercing walls and floors. Enemies in the gaze are slowed, have reduced dash distance, and cannot use movement abilities. When the channel ends they fall asleep before waking up to a splitting headache that deals heavy spirit damage.", "tiers": ["-1 Stamina On Wake and no Stamina Regen while sleeping", "+3m Radius and +0.75s Sleep Duration", "-55s cooldown; Reduced damage and unstoppable while channeling"], "icon": "assets/abilities/naptime.png"}], "Seven": [{"name": "Lightning Ball", "key": "1", "desc": "Shoot a ball of lightning that travels in a straight line. Does damage to all targets in its radius. Slows down when damaging enemies and stops if it hits the world.", "tiers": ["+1 Charges", "-28% move speed on hit targets and +1s Lifetime", "+58.5 DPS and +1.75m radius"], "icon": "assets/abilities/lightning-ball.png"}, {"name": "Static Charge", "key": "2", "desc": "Apply a charge to a target enemy hero. After a short duration, the static charge stuns and damages enemies within the radius.", "tiers": ["-20s Cooldown", "+7m Radius; +5m Cast range", "+1.1s Stun Duration; +160 Damage"], "icon": "assets/abilities/static-charge.png"}, {"name": "Power Surge", "key": "3", "desc": "Power up your weapon with a shock effect, making your bullets proc shock damage on your target. This shock damage bounces to enemies near your target. Occurs once per burst shot.", "tiers": ["-18s Cooldown", "+3m Move Speed; +8 Damage and increased scaling", "+10s Duration; Applies -15% Spirit Resist"], "icon": "assets/abilities/power-surge.png"}, {"name": "Storm Cloud", "key": "4", "desc": "Channel an expanding storm cloud around you that damages all enemies within its radius. Enemies do not take damage when they are out of line-of-sight. While channeling, press Fire to mark the targeted area to be struck with a powerful lightning bolt that knocks enemies away after a 0.25s delay. One use per cast.", "tiers": ["+55% Bullet Resist while channeling Storm Cloud", "+7s Channel Time; +10m Final Radius; +5m Initial Radius", "+65 DPS; +4m Flight Speed"], "icon": "assets/abilities/storm-cloud.png"}], "Shiv": [{"name": "Serrated Knives", "key": "1", "desc": "Throw a knife that bleeds an enemy. Each additional hit adds a stack and refreshes the bleed duration, causing the bleed to increase per stack. Ultimate Unlock: While rage is full knives deal 4% of the target's current health as damage on impact and apply a slow to enemies they bleed.", "tiers": ["+2s Bleed Duration", "+2 Charges", "+12 Bleed DPS with increased Spirit scaling"], "icon": "assets/abilities/serrated-knives.png"}, {"name": "Slice and Dice", "key": "2", "desc": "Perform a dash forward, damaging enemies along the path. Hit Enemies have their spirit resist reduced. This debuff can stack. Ultimate Unlock: While rage is full an echo of Shiv retraces the dash path after a short delay, damaging enemies again.", "tiers": ["-6s Cooldown", "+50 Impact Damage; +2m Dash Range", "-4% Spirit Resist; -2s Cooldown per Hero hit."], "icon": "assets/abilities/slice-and-dice.png"}, {"name": "Bloodletting", "key": "3", "desc": "Take only a portion of incoming damage immediately and defer the rest to be taken over time. Activate to clear a portion of the deferred damage. Ultimate Unlock: While rage is full the amount of damage deferred is increased.", "tiers": ["-15s Cooldown", "+40% Deferred Damage Cleared", "+15% Incoming Damage Deferred"], "icon": "assets/abilities/bloodletting.png"}, {"name": "Killing Blow", "key": "4", "desc": "Active: Leap forward, dealing spirit damage to the first enemy hero. If they are below the kill threshold, execute them instead. Finishing an enemy with Killing Blow lets you recast for 12s Passive: Damaging enemies fills you with rage. While at full rage, Shiv gains increased damage and unlocks special properties on his other abilities. Cooldown is increased by +30% if no hero is impacted.", "tiers": ["+6 m Range; +2 m/s in Full Rage.", "+16% Full Rage Bonus Damage; -25s Cooldown", "+8% Enemy Health Threshold"], "icon": "assets/abilities/killing-blow.png"}], "Silver": [{"name": "Slam Fire", "key": "1", "desc": "Instantly reload your gun. You gain bonus fire rate and deal bonus weapon damage based on the target's health for a limited number of shots, but suffer from reduced accuracy. Deals bonus Weapon Damage against troopers and neutrals.", "tiers": ["+15% Weapon Damage", "-10s Cooldown", "If you hit all shots, deal +7% current health as damage"], "icon": "assets/abilities/slam-fire.png"}, {"name": "Boot Kick", "key": "2", "desc": "Dash forward and kick the first enemy hit, dealing melee damage while pushing yourself off and marking them. Shooting the marked target deals spirit damage and removes the mark.", "tiers": ["-6s Cooldown", "On Hero Hit: Restore 2 Stamina", "+80 Bonus Damage and kicked enemies deal -35% Damage for 5s"], "icon": "assets/abilities/boot-kick.png"}, {"name": "Entangling Bola", "key": "3", "desc": "Throw a bola, dealing spirit damage, applying slow and preventing movement abilities or stamina.", "tiers": ["+20% Move Speed", "-8s Cooldown", "+0.75s Debuff Duration.; Bola ricochets to 2 additional targets"], "icon": "assets/abilities/entangling-bola.png"}, {"name": "Lycan Curse", "key": "4", "desc": "Passive: Dealing damage generates bloodlust, increased at low health. At max bloodlust, you automatically cast Lycan Curse. Active: Instantly transform, gaining increased max health, and stacking fire rate on enemy heroes, and replacing your abilities and weapon with their ferocious versions.", "tiers": ["+15% Bullet & Spirit Resistance", "+4 m/s Move Speed and 200 Bonus Health", "On Hero Kill: Refresh abilities and duration"], "icon": "assets/abilities/lycan-curse.png"}], "Sinclair": [{"name": "Vexing Bolt", "key": "1", "desc": "Fire a bolt of magic that deals spirit damage, increasing as it travels. If you have an Assistant, they also cast Vexing Bolt at reduced damage. Press Ability 1 to redirect the bolt towards your crosshairs.", "tiers": ["Bolts apply -25% Fire Rate for 5s.", "-13s Cooldown", "+126 Max Damage. +50% Assistant Damage."], "icon": "assets/abilities/vexing-bolt.png"}, {"name": "Spectral Assistant", "key": "2", "desc": "Summon an Assistant at the targeted location. The Assistant attacks whenever you fire your weapon, dealing spirit damage. While the Assistant is out, you can press Ability 2 to swap positions with your Assistant. Casting Spectral Assistant also reloads your weapon.", "tiers": ["-10s Cooldown", "+7s Duration & 5m Range", "+60% Fire Rate and +12.6 Assistant Damage"], "icon": "assets/abilities/spectral-assistant.png"}, {"name": "Rabbit Hex", "key": "3", "desc": "Hex a target area and transform all enemies into a Rabbit for a limited duration. Rabbits are small and move faster, but take increased damage and are unable to perform most actions. Hex does not interrupt abilities.", "tiers": ["-10s Cooldown", "+1s Hex Duration", "+7% Damage Amp and +2m Radius"], "icon": "assets/abilities/rabbit-hex.png"}, {"name": "Audience Participation", "key": "4", "desc": "Copy the Ultimate of an enemy hero for a limited time. Reactivating the ability will use the Copied Ultimate instead. Copies will inherit this ability's upgrade points. Audience Participation will also copy the cooldown.", "tiers": ["Upgrade the Copy.", "Upgrade the Copy AGAIN!", "Upgrade the Copy ONCE AGAIN!"], "icon": "assets/abilities/audience-participation.png"}], "Solomon": [{"name": "Setup Bishop", "key": "1", "desc": "Create a bishop that remains in place indefinitely. Move (Zoom / alt-fire): Moves the bishop, applying a fading slow and dealing spirit damage to enemies it passes through. After a delay, activates diagonal squares that deal additional spirit damage when stepped on. Re-activate to recall all bishops, ending the ability.", "tiers": ["+5m Move Distance; +25% Fading Slow", "+1 Max Pieces; Can Recast within 8s", "+1 Square Range; Impacts reduce Spirit Resist by -5%, stacking 5 times"], "icon": "assets/abilities/setup-bishop.png"}, {"name": "Kingside Knight", "key": "2", "desc": "Promote an ally to be a knight, granting bonus stamina and barrier for a duration. If self-cast you develop yourself as king instead, granting double the barrier but no stamina. Move (Zoom / alt-fire): Moves the piece, making it invulnerable during the duration before landing. If self-cast, re-activate the ability to move instead.", "tiers": ["-8s Cooldown", "+80 Barrier; +1 Stamina", "Can target two allies within radius; On Self: Remove all debuffs after a move"], "icon": "assets/abilities/kingside-knight.png"}, {"name": "Rook Battery", "key": "3", "desc": "Release a pair of rooks that travel forward, dealing spirit damage and applying immobilize. If the rooks hit a wall, they reflect back in the opposite direction. Re-Activate: Split the rooks perpendicularly.", "tiers": ["On Hit: Reduce 25% Fire Rate for 5s", "On Hit: 5% Current Health as Damage", "+1 Wall Reflects; -10s Cooldown; +0.5s Immobilize Duration"], "icon": "assets/abilities/rook-battery.png"}, {"name": "Develop Queen", "key": "4", "desc": "Summon a queen that crashes down, dealing spirit damage in an area. After a delay, the queen releases squares in straight lines that deal spirit damage again and apply stun. Heroes hit that are low health are checkmated, executing them. Move (Zoom / alt-fire): The queen leaps to the target location, dealing the same effects again. Re-activate to recall the queen early, ending the ability.", "tiers": ["-40s Cooldown", "+15% Slow; +150 Checkmate Threshold", "+2 Moves; +1 Square Range"], "icon": "assets/abilities/develop-queen.png"}], "Venator": [{"name": "Consecrating Grenade", "key": "1", "desc": "Fire a grenade that bounces before exploding, dealing weapon damage and setting enemies on fire. Burning targets deal pure damage to enemies in the area and suffer from reduced healing.", "tiers": ["-5s Cooldown", "+1.5m Radius & +1s Burn Duration", "-20% Incoming Healing and allow Charges"], "icon": "assets/abilities/consecrating-grenade.png"}, {"name": "Gutshot", "key": "2", "desc": "Fire a blast with your shotgun, dealing 60 weapon damage and pushing enemies back; enemies near a wall take 30 bonus damage and are stunned for 0.6s within 7m.", "tiers": ["+25 Damage", "-10s Ability Cooldown and +0.4s Stun Duration", "On Wall Stun: Your next heavy melee is blessed"], "icon": "assets/abilities/gutshot.png"}, {"name": "Hex-Lined Snap Trap", "key": "3", "desc": "Kick a trap that arms after a brief delay. The trap springs on the first enemy it touches, dealing spirit damage, applying immobilize, and revealing enemies for a duration afterwards.", "tiers": ["-11s Cooldown", "+1s Immobilize Duration", "+1 Charge; Deal +30% damage against revealed targets"], "icon": "assets/abilities/hex-lined-snap-trap.png"}, {"name": "Ira Domini", "key": "4", "desc": "Load your crossbow with 3 stakes, dealing massively increased weapon damage. The final stake is blessed, dealing bonus pure damage and executing low-health enemies.", "tiers": ["While Active: Gain 1.2 m/s Move Speed", "-15s Ability Cooldown and +65 Bonus Damage", "All Stakes are Blessed"], "icon": "assets/abilities/ira-domini.png"}], "Victor": [{"name": "Pain Battery", "key": "1", "desc": "Taking any damage passively charges up your Pain Battery. Once full, activating the ability fires multiple shocking bolts, dealing spirit damage once per target.", "tiers": ["On Hit: Apply 32% Slow for 2s", "+50 Damage", "On Hero Hit: Heal for 15% of your missing health and increased Spirit scaling"], "icon": "assets/abilities/pain-battery.png"}, {"name": "Jumpstart", "key": "2", "desc": "Damage yourself for 15% of your current health to gain 100 total health regeneration and 3m move speed.", "tiers": ["+3m Move Speed", "+70 Total HP Regen and -8s Cooldown", "+1 Charge; +50% Debuff Resistance; Increases spirit scaling"], "icon": "assets/abilities/jumpstart.png"}, {"name": "Aura of Suffering", "key": "3", "desc": "Unleash pain, dealing spirit damage over time to both enemies and yourself. The damage continues to increase the longer the ability is channeled, up to a maximum amount.", "tiers": ["Enemies receive 20% Move and Dash Slow", "+6 Min DPS and +34 Max DPS", "+1m Radius; Enemies take +16% Damage"], "icon": "assets/abilities/aura-of-suffering.png"}, {"name": "Shocking Reanimation", "key": "4", "desc": "Release a wave after taking lethal damage, applying a diminishing slow. After a brief channel you reanimate, dealing spirit damage and applying stun to nearby enemies.", "tiers": ["While On Cooldown: Gain +15% Fire Rate and 6 Spirit Damage per Bullet", "+50% Rebirth Health", "+175 Damage; +1.5 Stun; -95s Cooldown"], "icon": "assets/abilities/shocking-reanimation.png"}], "Vindicta": [{"name": "Stake", "key": "1", "desc": "Throw a stake that tethers enemies to the location where the stake lands. Enemy movement is restricted to the length of the tether.", "tiers": ["+45 Damage", "-22s Cooldown", "+0.75s Tether Duration and +2m Capture Radius"], "icon": "assets/abilities/stake.png"}, {"name": "Flight", "key": "2", "desc": "Leap into the air and fly. While in flight your weapon deals bonus spirit damage and your items have increased range.", "tiers": ["+50% base Ammo while flying", "+10s Duration", "Hero Kills Refresh Duration; +10 Spirit Damage with increased Spirit scaling"], "icon": "assets/abilities/flight.png"}, {"name": "Crow Familiar", "key": "3", "desc": "Your crow familiar deals impact damage, reduces their bullet resist and applies a bleed that deals damage based on the target's current health.", "tiers": ["Reduces Incoming Healing by -35%", "+0.5% Bleed Damage; -16s Cooldown", "+2s Duration; -8% Bullet Resist; -8% Spirit Resist"], "icon": "assets/abilities/crow-familiar.png"}, {"name": "Assassinate", "key": "4", "desc": "Use your scoped rifle to fire a powerful shot over long distances. Deal only partial damage until fully charged after 1s of being scoped. Does bonus damage to enemies with less than 50% health remaining. Landing a killing blow on a player with Assassinate grants you bonus weapon damage.", "tiers": ["-15s Cooldown", "+80 Max Bonus Damage", "+4% Weapon Damage Per Kill"], "icon": "assets/abilities/assassinate.png"}], "Violet": [{"name": "Living Ink", "key": "1", "desc": "Empower (Ability 1): Your next 3 bullets come to life, allowing you to steer them as they travel. The bullets deal increased bullet damage and splash spirit damage in a small area. Each successful hit against a hero reduces all ability cooldowns, and half for all item cooldowns. Draw (Zoom / alt-fire): Paint a solid stroke of ink instead that blocks projectiles and characters from passing through. The stroke can be destroyed with a heavy melee, but deals spirit damage to the attacker.", "tiers": ["-4s Cooldown; +15m Max Drawing Distance", "On Empower: Gain +10% Fire Rate for 10s, stacking 5 times", "+1s Cooldown Reduction Per Hit; +45% Bullet Damage; Increased Spirit Damage Scaling"], "icon": "assets/abilities/living-ink.png"}, {"name": "Flow State", "key": "2", "desc": "Drag a brush that continues to travel forward, leaving a trail that grants bonus slide distance for allies and a fading slow and spirit damage to enemies it passes through, increased the further it travels. Re-activate the ability to flick the brush forward, ending the ability early but dealing spirit damage in a larger area.", "tiers": ["On Slide: +150% Stamina Regeneration", "-6s Cooldown; +8m Flick Range; +4s Trail Duration", "On Slide: Gain Damage Amp over time, up to 20% for 6s"], "icon": "assets/abilities/flow-state.png"}, {"name": "Still Life", "key": "3", "desc": "Choose a hero to be your subject, dealing spirit damage over time as long as you are looking at them. If the sketch is completed they take additional spirit damage, suffer from stun, and drop a sketch that can be picked up. For each collected sketch, you permanently gain stats based on the hero.", "tiers": ["While Drawing: Gain 15 Health Regen, refreshed for 4s on pickup", "While Drawing: Subjects deal -35% Damage", "+20% Move Speed; -11s Cooldown; +0.45s Stun Duration"], "icon": "assets/abilities/still-life.png"}, {"name": "Abstract Landscape", "key": "4", "desc": "Create a circular display of ink that blocks vision and grants allies Spirit. Enemies inside are revealed, and leaving causes them to take spirit damage and suffer from Silence and slow, destroying the ink in the process.", "tiers": ["-20s Cooldown", "On Buff: +25% Spirit Lifesteal; +15 Spirit Power", "+1.25s Silence Duration; +4s Ability Duration"], "icon": "assets/abilities/abstract-landscape.png"}], "Viscous": [{"name": "Splatter", "key": "1", "desc": "Throw a ball of goo that deals damage and leaves puddles of goo behind that apply movement slow to enemies in the radius. Multiple hits to the same target deal less damage. Goo puddles linger on the ground and apply a movement slow to enemies walking on them. You and your allies slide faster on goo puddles.", "tiers": ["+45 Damage and +1.5m Radius", "-14s Cooldown", "+1 Bounce and improved Spirit Scaling"], "icon": "assets/abilities/splatter.png"}, {"name": "The Cube", "key": "2", "desc": "Encase the target in a cube of restorative goo that protects from damage, and increases health regen. Target is unable to take any new actions while cubed. Can be used on self. Press Jump / mantle to escape early.", "tiers": ["Increases Move Speed and Stamina Recovery", "+25 Health Regen and +1s Duration", "Removes all non-ult Debuffs and -20s Cooldown"], "icon": "assets/abilities/the-cube.png"}, {"name": "Puddle Punch", "key": "3", "desc": "Materialize a fist in the world that punches everyone in the area, applying knockup. Punching an enemy deals melee damage and applies slow. Enemies can Parry this attack. You and your allies have increased Air Control.", "tiers": ["+1 Charge and +20 Damage", "+1.5m Radius and +60% Lifesteal", "-14s Cooldown and now deals Heavy Melee Damage"], "icon": "assets/abilities/puddle-punch.png"}, {"name": "Goo Ball", "key": "4", "desc": "Morph into a large goo ball that deals damage and stuns enemies on impact. The ball grants large amounts of Bullet and Spirit resist, bounces off walls and can double jump.", "tiers": ["-25s Cooldown", "+70 Damage and +20% Resists", "+7s Duration, +0.3s Stun Duration, and +0.2 Spirit Scaling"], "icon": "assets/abilities/goo-ball.png"}], "Vyper": [{"name": "Screwjab Dagger", "key": "1", "desc": "Throw a dagger dealing 50 spirit damage and applying a 28% slow; subsequent daggers against the same target stack 25 damage and 12% slow per stack, up to 3 stacks for 10s.", "tiers": ["+1 Charges", "On Hit: -8% Bullet Resist and -6% Bullet Resist per Stack", "+2 Max Stacks; -2s Charge Delay; On Hit: Refund 55% Charge Cooldown"], "icon": "assets/abilities/screwjab-dagger.png"}, {"name": "Lethal Venom", "key": "2", "desc": "Inject a target with lethal venom. After a delay the venom triggers, dealing Spirit Damage. The damage is increased by the target's missing health. Lethal Venom will ignore Petrify's damage block.", "tiers": ["+31.5 Max Venom Damage", "-40% Incoming Healing and -12s Cooldown", "Bullets also build up Lethal Venom"], "icon": "assets/abilities/lethal-venom.png"}, {"name": "Slither", "key": "3", "desc": "You have increased Slide Distance, can Slide up hills, and can turn faster while Sliding.", "tiers": ["+20% Slide Distance", "+2 Stamina", "On Slide: Gain 180 barrier for 4s"], "icon": "assets/abilities/slither.png"}, {"name": "Petrifying Bola", "key": "4", "desc": "Throw an explosive bola. On exploding, the bola Slows and Damages all enemies in the area. Direct hits deal Additional Damage and Petrify instead. Petrified units block all damage, but cannot take actions.", "tiers": ["+49.5 Petrify Damage", "-20s Cooldown", "+1s Petrify Duration. Petrifies all enemies in the area."], "icon": "assets/abilities/petrifying-bola.png"}], "Warden": [{"name": "Alchemical Flask", "key": "1", "desc": "Throw a flask that damages and reduces the weapon damage and move speed of enemies it hits.", "tiers": ["Hit enemies lose 1 Stamina", "+35 Damage and -25% Weapon Damage", "-7s Cooldown and +2m Radius; Applies -30% Fire Rate"], "icon": "assets/abilities/alchemical-flask.png"}, {"name": "Willpower", "key": "2", "desc": "Gain a Barrier and bonus move speed.", "tiers": ["+20% Move Speed and +50 Barrier", "-24s Cooldown and +2s Duration", "+30% Debuff Resistance and improved Barrier scaling"], "icon": "assets/abilities/willpower.png"}, {"name": "Binding Word", "key": "3", "desc": "Curse an enemy hero. If they don't move away from their initial position within the escape time, they will be damaged and immobilized.", "tiers": ["Warden deals +20% more Bullet Damage to trapped Heroes for 5s", "+0.75s Duration", "-14s Cooldown; Silences enemies until they escape or are immobilized"], "icon": "assets/abilities/binding-word.png"}, {"name": "Last Stand", "key": "4", "desc": "After charging for 2s, release pulses that damage enemies and heal you based on the damage done. While channeling Last Stand you have greatly increased bullet and spirit resist. Immune to fear while Last Stand is active.", "tiers": ["+4m Radius", "+40 DPS; -40s Cooldown; +20% Hero Lifesteal", "+4s Duration; Unstoppable and +30% Resists while channeling"], "icon": "assets/abilities/last-stand.png"}], "Wraith": [{"name": "Card Trick", "key": "1", "desc": "Deal weapon damage to summon cards of a random suit. Each card can be thrown, dealing damage and applying a different effect depending on its suit. Cards thrown fly towards the enemy or point under your crosshair. Alt-cast to throw first card.", "tiers": ["+2 Charges", "+40 Damage and increased Spirit Scaling", "All suits are improved and higher chance for Jokers; +8% card generation rate"], "icon": "assets/abilities/card-trick.png"}, {"name": "Project Mind", "key": "2", "desc": "Teleport to the targeted location.", "tiers": ["+15m Cast Range", "300 Barrier for 5s. Barrier scales with Spirit Power.", "-32s Cooldown"], "icon": "assets/abilities/project-mind.png"}, {"name": "Full Auto", "key": "3", "desc": "Temporarily boost your fire rate and deal bonus spirit damage.", "tiers": ["-20s Cooldown", "+10% Fire Rate and +3s Duration", "Unlimited Ammo and Increased Scaling on Spirit Damage Per Bullet"], "icon": "assets/abilities/full-auto.png"}, {"name": "Telekinesis", "key": "4", "desc": "Lift an enemy hero into the air and then slam them towards the target location. Slamming the target into the ground deals spirit damage, applying slow and prevents Stamina and movement-based items and abilities.", "tiers": ["+100 Damage", "-45s Cooldown", "+1.5s Debuff Duration and +6m Throw and Cast Range"], "icon": "assets/abilities/telekinesis.png"}], "Yamato": [{"name": "Power Slash", "key": "1", "desc": "Channel to increase damage over 1.4 seconds, then release a fully-charged sword strike. Press Ability 1 or Fire to trigger the strike early, dealing partial damage.", "tiers": ["+32% Movement Slow for 3s", "-4s Ability Cooldown", "+8m Cast Range; +150 Damage and Increases Spirit Power scaling"], "icon": "assets/abilities/power-slash.png"}, {"name": "Flying Slash", "key": "2", "desc": "Throw a grappling hook to reel yourself towards an enemy, dealing melee damage and slowing the target when you arrive.", "tiers": ["-18s Cooldown", "Gain +35 Spirit Power for 6s", "Alt-Cast to Grapple allies; +8m Cast Range; Gains 1 extra charge"], "icon": "assets/abilities/flying-slash.png"}, {"name": "Crimson Slash", "key": "3", "desc": "Slash enemies in front of you, damaging them and slowing their fire rate. If any enemy heroes are hit, you heal.", "tiers": ["On Hit : +30% Melee Damage for 4s", "On Hero Hit : +6% Max Health Heal", "-10s Cooldown and increases scaling"], "icon": "assets/abilities/crimson-slash.png"}, {"name": "Shadow Transformation", "key": "4", "desc": "Become infused with Yamato's shadow soul. After an initial invincible transformation your abilities are refreshed and are 60% faster. You gain immunity to negative status effects and have greatly increased bullet and spirit resist. When you get a hero kill, you heal and the duration is extended.", "tiers": ["+7 Weapon Damage", "+4m Move Speed and -30 Cooldown", "+3s Duration; +30% Bullet Resist; +30% Spirit Resist"], "icon": "assets/abilities/shadow-transformation.png"}]};
+var ITEM_DESCS = {"Close Quarters": "Deal additional Weapon Damage when in close range to your target. +20% Weapon Damage within 15m. Also grants +20% Melee Resist.", "Extended Magazine": "+30% Max Ammo and +8% Weapon Damage.", "Headshot Booster": "Your next headshot against an enemy Hero deals +45 bonus weapon damage (9s cooldown). Also grants +30 Bonus Health.", "High-Velocity Rounds": "+45% Bullet Velocity and +8% Weapon Damage.", "Monster Rounds": "+25% Weapon Damage vs. NPCs, +25% Bullet Resist vs. NPCs, and +1 Out of Combat Regen.", "Rapid Rounds": "+9% Fire Rate.", "Restorative Shot": "Your next bullet heals you: 50 from heroes, 20 from NPCs/Orbs (6s cooldown). Also grants +6% Weapon Damage.", "Active Reload": "While reloading, pressing Reload during the highlighted portion instantly finishes your reload and grants +25% Fire Rate, +16% Bullet Lifesteal and +0.75m Move Speed for 7s (12s cooldown). Also grants +20% Max Ammo.", "Fleetfoot": "Gain bonus Move Speed and Slow Resistance. (16s cooldown, 5s duration.)", "Intensifying Magazine": "Increases Weapon Damage as you continuously fire your weapon, up to +45% max Weapon Damage after 2.5s. Also grants +20% Max Ammo.", "Kinetic Dash": "When you Dash-Jump you gain +25% Fire Rate and +6 bonus Ammo until your next reload, lasting up to 7s. Also grants +1 Stamina and +12% Stamina Recovery.", "Long Range": "Deal additional Weapon Damage when beyond a minimum distance from your target: +40% Weapon Damage beyond 15m. Also grants +8% Weapon Fall-off Range and +0.75m Sprint Speed.", "Melee Charge": "Your next Heavy Melee attack against an enemy deals +25% increased damage (5s cooldown). Also grants +50% Heavy Melee Distance, +10% Melee Damage and +6% Bullet Resist.", "Mystic Shot": "Your next bullet deals +40 bonus Spirit Damage (×0.9 Spirit Power scaling) every 8s. Also grants +7 Spirit Power.", "Opening Rounds": "Your attacks deal +25% Weapon Damage against enemies above 50% health. Also grants +60% Bullet Velocity, +8% Weapon Damage and +7 Spirit Power.", "Recharging Rush": "Dealing 200 weapon damage within 3.5s replenishes a charge for each of your charged abilities (25s cooldown). Also grants +20% Max Ammo and +10% Weapon Damage.", "Slowing Bullets": "Your bullets build up a Movement Slow on enemies: -24% Move Speed and -20% Dash Distance for 3.5s.", "Spirit Shredder": "Your bullets apply a debuff that reduces the target's Spirit Resist by 8% and grants you and your allies +10% Spirit Lifesteal against them for 8s.", "Split Shot": "Make your weapon fire multishot. Hitting more than one Hero per attack grants a stacking weapon damage bonus; targets can only be hit once per multishot. (27s cooldown.)", "Stalker": "Dealing weapon damage within 8m opens a wound: the enemy takes 17 Spirit Damage per second, has -6% Bullet Resist and is revealed through walls for 5s, and you gain +1.5m Move Speed (6s cooldown). Also grants -50% Footstep Sound Distance and +50 Bonus Health.", "Swift Striker": "+20% Fire Rate and +0.75m Sprint Speed.", "Titanic Magazine": "+100% Max Ammo and +14% Weapon Damage.", "Weakening Headshot": "Landing a headshot reduces the enemy's Bullet Resist by 12% for 12s. Also grants +60 Bonus Health.", "Alchemical Fire": "Throw a flask that explodes on contact, creating an area that does increasing spirit damage per second and reduces enemy Bullet Resist. 50% less effective vs non-heroes. (30s cooldown, 5s duration, 10m range.)", "Ballistic Enchantment": "Imbue an ability with +22% range. Dealing damage with that ability grants +20% Weapon Damage per unique hero hit for 20s (max 3 hero stacks; reduced effect on non-heroes).", "Berserker": "Your Weapon Damage increases as you take sustained damage: +7% Weapon Damage per stack (120 damage taken per stack, up to 10 stacks, 10s duration). Also grants +8% Bullet Resist.", "Blood Tribute": "Toggle: Continually sacrifice Health to improve Fire Rate, Debuff Resistance and Move Speed.", "Burst Fire": "When one of your bullets hits a hero, briefly gain +32% Fire Rate and +1.25m Move Speed for 4.5s (9s cooldown). Also grants +50% Slide Distance and +10% Fire Rate.", "Cultist Sacrifice": "Target an enemy NPC and consume it for 170% Bonus Souls and grants a powerful long lasting buff. (270s cooldown, 160s duration, 7m range.)", "Escalating Resilience": "Grants +2% Bullet Resist per stack when your bullets hit a hero (max 30%, 24s stack duration). Also grants +35% Max Ammo, +75 Bonus Health and +18% Weapon Damage.", "Express Shot": "Your next attack fires twice in quick succession with +125% Weapon Damage and +100% Bullet Velocity, consuming 2 extra ammo (8s cooldown). Also grants +60% Bullet Velocity and +8% Weapon Damage.", "Headhunter": "Your next headshot against an enemy Hero deals +75 bonus weapon damage, heals you for 4% of your max health and grants +1.75m Move Speed for 3s (8s cooldown). Also grants +5% Weapon Damage and +50 Bonus Health.", "Heroic Aura": "Provides Move Speed and Fire Rate to you and nearby allies. Minions get double value. Provides Bullet Resist to nearby friendly units. (22s cooldown, 7s duration, 35m range.)", "Hollow Point": "When you are above 65% health, deal +35% Weapon Damage and your bullets reduce enemy Bullet Resist by 10% for 8s. Also grants +4.5 Out of Combat Regen and +125 Bonus Health.", "Hunter's Aura": "Reduces nearby enemies' Bullet Resist by 10% and Fire Rate by 15% within 15m; doubled if only one enemy hero is nearby. Also grants +100 Bonus Health and +0.75m Sprint Speed.", "Point Blank": "When within 15m of your target, gain +50% Weapon Damage and your bullets apply a -20% Move Speed slow for 2.5s. Also grants +75 Bonus Health and +30% Melee Resist.", "Shadow Weave": "Become Stealthed. Whenever you take damage while Stealthed you get briefly revealed. (37s cooldown, 13s duration.)", "Sharpshooter": "Deal +60% Weapon Damage when beyond 15m from your target. Also grants +18% Weapon Fall-off Range, +25% Weapon Zoom, +60% Bullet Velocity, +10% Weapon Damage and +1m Sprint Speed, but -0.7m Move Speed.", "Spirit Rend": "Your bullets apply a debuff that reduces the target's Spirit Resist by 8% and grants you and your allies +10% Spirit Lifesteal against them. Landing headshots reduces their Spirit Resist by a further 7% per stack (up to 4 stacks, 8s duration). Also grants +75 Bonus Health.", "Tesla Bullets": "Your bullets have a 15% chance to shock your target for 33 Spirit Damage, jumping to up to 4 nearby enemies within 8m.", "Toxic Bullets": "Your bullets build up a Bleed on enemies, dealing 1.9% of their Max Health per second and reducing their Incoming Healing by 40% for 4s.", "Weighted Shots": "Your bullets build up a Movement Slow on enemies: -24% Move Speed and -20% Dash Distance for 3.5s. Also grants +30% Weapon Damage and +22% Debuff Resist, but -14% Stamina Recovery and -0.5m Move Speed.", "Armor Piercer": "Your bullets have a 60% chance to become unavoidable, piercing through enemies and ignoring their Bullet Resistance. Also grants +60% Bullet Velocity and +8% Weapon Damage.", "Capacitor": "Launch a projectile that deals damage, applies a strong slow that recovers over time, prevents Stamina usage and Silences their movement-based items and abilities. (40s cooldown.)", "Crippling Headshot": "Landing a headshot reduces the enemy's Bullet Resist by 16%, Spirit Resist by 16% and Incoming Healing by 40% for 12s. Also grants +125 Bonus Health.", "Crushing Fists": "Your next Heavy Melee attack against an enemy deals +25% increased damage (5s cooldown). Your melee damage restores 15% ammo and applies a stacking -5% Bullet Resist debuff (up to 6 stacks, 8s duration); at max stacks the enemy is stunned for 0.75s. Also grants +60% Heavy Melee Distance, +22% Melee Damage and +12% Bullet Resist.", "Frenzy": "While you are below 50% health, gain +4m/s Move Speed, +40% Fire Rate and +40% Debuff Resist for 10s, and existing debuffs on you are reduced (16s cooldown). Also grants +160 Bonus Health, +15% Fire Rate and +10% Bullet Lifesteal.", "Glass Cannon": "Each hero kill grants +7% Fire Rate permanently (up to 8 stacks); death loses 1 stack. Also grants +85% Weapon Damage but -13% Max Health.", "Lucky Shot": "Your bullets have a 25% chance to be empowered, dealing +100% bonus weapon damage on hit (bonus damage cannot Crit). Also grants +30% Max Ammo.", "Ricochet": "Your bullets ricochet onto up to 2 enemies near your target within 13m, dealing 65% of the original damage and applying bullet procs. Also grants +18% Fire Rate.", "Silencer": "Your bullets reduce the target's outgoing Spirit Damage by 25% for 6s, and build up to a 2.5s Silence (victims are immune to build-up for 10s after silence expires). Also grants +12% Spirit Resist.", "Spellslinger": "While in-combat, whenever you cast an ability or item, gain a stacking buff: +11% Fire Rate and -10% Reload Time per stack (up to 6 stacks, 18s duration, each stack refreshes the duration). Also grants +5% Ability Cooldown Reduction.", "Spiritual Overflow": "Gain bonus Fire Rate, Spirit Power and Spirit Lifesteal by charging up when shooting heroes: +25% Fire Rate, +30 Spirit Power and +10% Spirit Lifesteal for 15s. Also grants +13% Ability Duration, +15% Spirit Lifesteal, +90 Bonus Health and +8 Spirit Power.", "Extra Health": "+210 Max Health.", "Extra Regen": "+2.5 Health Regen and +1.5 Out of Combat Regen.", "Extra Stamina": "+1 Stamina and +12% Stamina Recovery.", "Grit": "Gain a Barrier for a short duration. (60s cooldown.)", "Healing Rite": "Grant Regen and Sprint Speed to the target. Gets dispelled if you take damage from enemy players or objectives. Can be self-cast. (70s cooldown, 30m range.)", "Melee Lifesteal": "Your next Melee attack heals you for 100 (30% effective vs non-heroes; 8s cooldown, 1.5x as long for Light Melee hits). Also grants +12% Melee Damage.", "Rebuttal": "On a successful parry against an enemy hero, heal for 100% of the damage parried, return that damage to the target, and gain +30% bonus damage for 6s. Also grants -1.25s Parry Cooldown, +18% Melee Resist and +75 Bonus Health.", "Sprint Boots": "+2m Sprint Speed and +2 Out of Combat Regen.", "Battle Vest": "While above 65% health, gain +22% Weapon Damage and +7% Fire Rate. Also grants +18% Bullet Resist and +3 Out of Combat Regen.", "Bullet Lifesteal": "Heal for 15% of the weapon damage you deal. Also grants +90 Bonus Health and +10% Weapon Damage.", "Debuff Reducer": "Reduces the duration of all negative effects applied to you by 25%. Also grants +90 Bonus Health.", "Enchanter's Emblem": "While above 65% health, gain +15 Spirit Power and +5% Ability Cooldown Reduction. Also grants +18% Spirit Resist and +2 Out of Combat Regen.", "Enduring Speed": "Enemy move speed penalties are 25% less effective on you. Also grants +2m Move Speed and +2 Out of Combat Regen.", "Guardian Ward": "Provide the target with a Barrier and temporary Move Speed. Can be self-cast. Cooldown is reduced by half when cast on someone else. (60s cooldown, 40m range.)", "Healbane": "Your spirit damage reduces the enemy's Incoming Healing by 35% for 8s; if an enemy hero dies under the effect, heal for 170. Also grants +7 Spirit Power.", "Healing Booster": "Increases the effectiveness of your healing by 20%. Also grants +2 Out of Combat Regen.", "Reactive Barrier": "Gain a 325 Barrier for 10s when you are Stunned, Chained, Immobilized, Slept or Silenced (55s cooldown). Also grants +1 Out of Combat Regen.", "Restorative Locket": "When an enemy uses an ability within 32m of you, store one Restoration Stack. Consume all stacks to heal yourself and replenish up to 3 stamina based on how many stacks you have. (20s cooldown, 32m range.)", "Return Fire": "Automatically fire a bullet towards any attacker who damages you with their abilities or weapon. (23s cooldown, 6.5s duration.)", "Spirit Lifesteal": "Heal for 15% of the spirit damage you deal. Also grants +90 Bonus Health and +8 Spirit Power.", "Spirit Shielding": "Taking 225 spirit damage from enemy heroes within 3.5s grants a 300 Barrier and +15% Spirit Resist for 8s (45s cooldown). Also grants +2.5 Out of Combat Regen.", "Trophy Collector": "Each assist or kill grants +0.15m Sprint Speed, +0.75% Ability Range and +16 Souls per minute (stacks up to 16, persists through death). Also grants +2m Sprint Speed and +2 Out of Combat Regen, but -15% Weapon Damage vs NPCs.", "Weapon Shielding": "Taking 250 weapon damage from enemy heroes within 4s grants a 300 Barrier and +18% Bullet Resist for 8s (35s cooldown). Also grants +2.5 Out of Combat Regen.", "Bullet Resilience": "When below 50% health, gain +15% Bullet Resist (for a combined 50% total). Also grants +35% Bullet Resist and +5 Out of Combat Regen.", "Counterspell": "Your next parry protects you from the damage and effects of enemy abilities and items for 0.8s; a successful spell parry heals you for 150 and grants +20 Spirit Power and +1.75m Move Speed for 6s (23s cooldown). Also grants +50 Bonus Health and +5 Spirit Power.", "Dispel Magic": "Purge all non-ultimate negative effects currently applied to you. If any effects were removed, heal yourself and gain a move speed bonus. Cannot be used while Stunned or Slept. (52s cooldown.)", "Fortitude": "After 10s without taking damage, regenerate 2.25% of your max health per second. While above 75% health, gain +1.5m Move Speed. Also grants +375 Bonus Health.", "Fury Trance": "Grants Fire Rate, Spirit Resistance and Move Speed, and removes the Move Speed penalty while shooting, but Silences you and disables stamina usage and regeneration. (18s cooldown, 6.5s duration.)", "Healing Nova": "Heal yourself and nearby allies. (60s cooldown.)", "Lifestrike": "Your melee attacks apply a -48% move slow for 2.5s and heal you for 120 plus 35% of the melee damage dealt (40% effective vs non-heroes; 4s cooldown, 1.5x longer for light melee). Also grants +16% Melee Damage and +125 Bonus Health.", "Majestic Leap": "Launch yourself high into the air and grant yourself a Barrier. While in the air, you can use the active again to drop down faster. Cannot be used for 5s if attacked by enemy Hero. (45s cooldown.)", "Metal Skin": "Become immune to bullets. (24s cooldown, 5s duration.)", "Rescue Beam": "Heals a target allied hero and yourself for a percentage of Max Health. Once while healing, you can Pull the target towards you. Can be self-cast. (60s cooldown, 35m range.)", "Spirit Resilience": "When below 50% health, gain +15% Spirit Resist (for a combined 45% total). Also grants +30% Spirit Resist and +3 Out of Combat Regen.", "Stamina Mastery": "Gain an additional Air Jump or Air Dash before landing. Also grants +2 Stamina, +18% Stamina Recovery and +23% Air Jump/Dash Distance.", "Veil Walker": "Walking through a cosmic veil grants 8s of invisibility, +3.5m move speed and heals you for 85 (15s cooldown). Also grants +125 Bonus Health and +6 Spirit Power.", "Warp Stone": "Teleport straight ahead, gaining Bullet Resist. (16s cooldown, 11m range.)", "Cheat Death": "When you would take lethal damage, become death immune for 4.5s and remove all non-stun debuffs; while immune you deal 60% less damage and receive 60% less healing (105s cooldown). Also grants +200 Bonus Health and +15% Bullet Resist.", "Colossus": "Grow larger in size, gaining bullet resist, spirit resist, and melee damage. Nearby enemies suffer from slow and have reduced dash speed. (37s cooldown, 7s duration, 14m range.)", "Divine Barrier": "Remove all non-stun debuffs from the target and provide them with a Barrier and Move Speed. Can be self-cast. Cooldown is reduced by half when cast on someone else. (55s cooldown, 40m range.)", "Diviner's Kevlar": "Casting your ultimate grants a 1000 Barrier and +40 Spirit Power for 20s (40s cooldown). Also grants +15% Ability Duration and +10% Ultimate Cooldown Reduction.", "Healing Tempo": "Healing yourself or an ally grants them +35% Fire Rate and +1.25m Move Speed for 7s (does not trigger from regen or lifesteal). Also grants +25% Outgoing Healing, +10% Spirit Resist, +6 Health Regen and +4 Out of Combat Regen.", "Indomitable": "The next Stun, Chain, Immobilize, Sleep, Silence or Fear on you is automatically cleansed; when it happens you gain a 325 Barrier for 10s and all your ability cooldowns are reduced by 20% (55s cooldown). Also grants +10% Bullet Resist, +10% Spirit Resist and +2 Out of Combat Regen.", "Infuser": "Gain Spirit Lifesteal and Spirit Power. (30s cooldown, 7s duration.)", "Inhibitor": "Your bullets build up to reduce the target's outgoing damage by 30% and their Incoming Healing by 40% for 5s. Also grants +10% Weapon Damage and +150 Bonus Health.", "Juggernaut": "Enemies that shoot you have their Fire Rate slowed by 40% for 4s. Also grants +50% Slow Resist, +2.5m Move Speed, +25% Melee Resist and +15 Health Regen.", "Leech": "Heal for 30% of the weapon damage and 30% of the spirit damage you deal. Also grants +180 Bonus Health, +12% Weapon Damage and +12 Spirit Power.", "Phantom Strike": "Teleport to an enemy target and pull them to the ground. Dealing damage, Move speed reduction and Disarm. (35s cooldown, 25m range.)", "Plated Armor": "30% chance to deflect incoming bullets (preventing all weapon damage) and a 50% chance to prevent all on-hit effects from bullets. Also grants +130 Bonus Health.", "Siphon Bullets": "Your bullets steal 2.5% of an enemy's Max HP for 17s, granting you the same amount of max HP (1.2s cooldown; enemies regain the stolen health when it expires). Also grants +15% Weapon Damage and +10% Bullet Resist.", "Spellbreaker": "The next instance of spirit damage over 175 is reduced by 65% (9s cooldown). Also grants +18% Spirit Resist, +25% Debuff Resist and +90 Bonus Health.", "Unstoppable": "Temporarily suppress negative status effects and become immune to Stun, Silence, Sleep, Root, and Disarm. Cannot be used while Stunned or Slept. (60s cooldown, 5.5s duration.)", "Vampiric Burst": "Grants Lifesteal, Fire Rate, and Ammo. This added Ammo is not limited by your max magazine size. (30s cooldown, 5s duration.)", "Witchmail": "Taking a hit of 75 or more spirit damage reduces a random ability's cooldown by 4s (1s cooldown). Also grants +22% Spirit Resist and +14 Spirit Power.", "Extra Charge": "+1 charge for your charged abilities and +7 Spirit Power for charged abilities.", "Extra Spirit": "+10 Spirit Power.", "Golden Goose Egg": "Hatch the egg, gaining souls and permanent buffs. The value of the egg grows the longer you hold onto it. Gain a permanent buff per 80 Souls accrued when hatched. Gain souls over time, as long as you are alive.", "Mystic Burst": "Charges up over 14s; your next ability dealing more than 80 damage deals +40 bonus spirit damage.", "Mystic Expansion": "Imbue an ability with +20% range and effect radius.", "Mystic Regeneration": "Dealing spirit damage to enemy heroes grants you 4 HP/s regeneration for 7s (stacks across different heroes). Also grants +50 Bonus Health.", "Rusted Barrel": "Target an enemy to reduce their Fire Rate and Bullet Resistance. (16s cooldown, 5s duration, 32m range.)", "Spirit Strike": "Your melee attacks against heroes deal +40 bonus spirit damage and reduce their Spirit Resist by 6% for 6s (8s cooldown, 2x longer for light melee).", "Arcane Surge": "After a Dash-Jump, the next ability you cast within 7s gains +12% Ability Range, +15% Ability Duration and +20 Spirit Power. Also grants +1 Stamina and +12% Stamina Recovery.", "Bullet Resist Shredder": "Dealing spirit damage reduces the enemy's Bullet Resist by 10% for 8s. Also grants +9% Bullet Resist and +9% Weapon Damage.", "Cold Front": "Release an expanding ice blast that deals spirit damage and Slows targets it hits. (25s cooldown, 4s duration, 10m range.)", "Compress Cooldown": "Imbue an ability with +18% Ability Cooldown Reduction.", "Duration Extender": "Imbue an ability with +22% Ability Duration.", "Improved Spirit": "+18 Spirit Power and +1.5 Out of Combat Regen.", "Mystic Slow": "Enemies that take spirit damage from you have their Move Speed reduced by 24% and Dash Distance by 12% for 2s. Also grants +50 Bonus Health and +0.75m Sprint Speed.", "Mystic Vulnerability": "Enemies that take spirit damage from you have their Spirit Resist reduced by 8% for 7s. Also grants +8% Spirit Resist.", "Quicksilver Reload": "Your imbued ability charges up over 18s; casting it deals +44 bonus spirit damage, grants +10% Fire Rate and fully reloads your weapon.", "Slowing Hex": "Slows movement of enemy target. Also Silences their movement-based items and abilities. Increases the target's gravity. Does not affect target's stamina usage. (29s cooldown, 3.5s duration, 25m range.)", "Spirit Sap": "Target an enemy to reduce their Spirit Resist and Spirit Power. (22s cooldown, 12s duration, 35m range.)", "Suppressor": "Dealing spirit damage also reduces the enemy's Fire Rate by 28% for 4.5s. Also grants +6 Spirit Power and +8% Bullet Resist.", "Decay": "Inflict damage over time to a target, dealing damage based on their current health. Decay's damage is non-lethal and does not apply item procs. (30s cooldown, 12s duration, 20m range.)", "Disarming Hex": "Disarms enemy target and reduces their Bullet Resist. (16s cooldown, 4.25s duration, 32m range.)", "Greater Expansion": "Increases the range and effect radius of your abilities and items by 30%. Also grants +10% Spirit Resist.", "Knockdown": "Apply a Stun after 2s. Stun duration is increased against airborne targets. Increases the target's gravity for the duration of the stun. (35s cooldown, 45m range.)", "Radiant Regeneration": "Dealing spirit damage to enemy heroes grants +4 HP/s regeneration for 7s (stacks across different heroes). While in combat, casting an ability heals you for 40 and grants +1.75m Move Speed for 3s (6s cooldown). Also grants +90 Bonus Health.", "Rapid Recharge": "+2 charges for your charged abilities, +30% faster time between charges, +14% Cooldown Reduction for charged abilities and +14 Spirit Power for charged abilities.", "Silence Wave": "Launch an expanding projectile which Silences enemies for a short duration and deals impact damage. Silence does not interrupt channeling abilities. (42s cooldown, 3s duration, 40m range.)", "Spirit Snatch": "Your melee attacks against a hero deal +50 bonus spirit damage and steal 12% Spirit Resist and 25 Spirit Power for 10s (6s cooldown; effects reduced by 30% for light melee). Also grants +7% Melee Damage and +75 Bonus Health.", "Superior Cooldown": "+20% Ability Cooldown Reduction. Also grants +4 Out of Combat Regen.", "Superior Duration": "Increases the duration of your abilities and items by 28%. Also grants +8% Bullet Resist.", "Surge of Power": "Imbue an ability with +28 Spirit Power. Using that ability grants +20% Fire Rate and +1.75m Move Speed for 8s (14s cooldown).", "Tankbuster": "Charges up over 14s; abilities dealing more than 165 damage deal +40 bonus spirit damage plus 7.5% of the target's current health, ignoring Spirit Resistance. Also grants +50 Bonus Health.", "Torment Pulse": "Every 1.4s, deals 25 spirit damage to the two closest enemies within 9m. Also grants +100 Bonus Health and +22% Melee Resist.", "Arctic Blast": "Release an expanding ice blast that deals spirit damage, Freezing and then Slowing targets it hits. Slowed targets have their stamina regen frozen. (24s cooldown, 16m range.)", "Boundless Spirit": "+30 Spirit Power plus 15% of your current Spirit Power, +75 Bonus Health and +4 Out of Combat Regen.", "Cursed Relic": "Curses an enemy - interrupting, Silencing, Disarming, and preventing item usage. Removes all non-ultimate buffs. Your own Damage Output is reduced for the duration. (55s cooldown, 3.25s duration, 20m range.)", "Echo Shard": "Reset the cooldown of the imbued non-ultimate ability. This item's cooldown is increased by the cooldown of the imbued ability. (30s cooldown.)", "Escalating Exposure": "Dealing spirit damage applies a stacking Spirit Amp: +4.5% spirit damage to that target per stack (up to 12 stacks, 12s duration). Also grants +17% Spirit Resist; your spirit damage also reduces the target's Spirit Resist by 8%.", "Ethereal Shift": "Instantly enter a void state and become Invulnerable for a short duration. (37s cooldown, 4s duration.)", "Focus Lens": "Target an enemy to Silence them. A portion of all damage dealt during the silence gets applied to the target when the silence wears off. (40s cooldown, 4.5s duration, 25m range.)", "Lightning Scroll": "Damage from your ultimate stuns the target for 0.75s and deals 150 bonus spirit damage after a 3s delay (once per target per ultimate). Your spirit damage also slows enemies by 24% Move Speed and 12% Dash Distance. Also grants +50 Bonus Health and +0.75m Sprint Speed.", "Magic Carpet": "Summon a Magic Carpet that will fly you away. While flying you are immune to slows and doing any action will dismiss the carpet. Cannot use abilities while the carpet is being summoned. (32s cooldown, 12s duration.)", "Mercurial Magnum": "Your imbued ability charges up over 14s; on use it deals +60 bonus spirit damage, grants +22% Fire Rate and reloads your weapon, and until your next reload your bullets deal bonus spirit damage equal to 20% of base bullet damage. Also grants +20% Max Ammo and +7 Spirit Power.", "Mystic Reverb": "Imbue an ability with +22% Lifesteal: hitting an enemy marks them, and after 3s an explosion deals 50% of the damage dealt to enemies within 16m and slows them by 32% (6.25s cooldown). Also grants +8% Spirit Lifesteal.", "Refresher": "Reset the cooldown of all your abilities and restore all your charges. (300s cooldown.)", "Scourge": "Apply Spirit Resist, Debuff Resist and an aura on a friendly target that deals damage to enemies proportional to their max health. Existing debuffs on the target are reduced. Can be self cast. (35s cooldown, 10s duration, 35m range.)", "Spirit Burn": "Dealing 500 spirit damage to an enemy within 5s triggers an explosion for 50 damage and a burn dealing 24 spirit damage per second and reducing their Incoming Healing by 70% for 7s (20s immunity per target). Also grants +6% Ability Range.", "Transcendent Cooldown": "+25% Ability Cooldown Reduction and +25% Item Cooldown Reduction. Also grants +4 Out of Combat Regen.", "Vortex Web": "Throw a vacuum grenade, pulling all enemies into a small area and applying Slowing Hex. Alt Cast to Target Unit Directly. (42s cooldown, 4s duration, 30m range.)"};
+</script>
 <script>
 "use strict";
 /* ============ DATA — current to Minor Update 11-30-2026 ============ */
@@ -1073,18 +1259,208 @@ function syncBuild(side){
 }
 function setMsg(side, text){ document.getElementById(side+"-msg").textContent = text || ""; }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+/* ---------- favourites, sheets & shop modals ---------- */
+var FAVS = {};
+try { (JSON.parse(localStorage.getItem("dcb-favourites") || "[]")).forEach(function(k){ FAVS[k] = true; }); } catch(e){}
+function favKey(kind, name){ return kind + ":" + name; }
+function isFav(kind, name){ return !!FAVS[favKey(kind, name)]; }
+function toggleFav(kind, name){
+  var k = favKey(kind, name);
+  if (FAVS[k]) delete FAVS[k]; else FAVS[k] = true;
+  try { localStorage.setItem("dcb-favourites", JSON.stringify(Object.keys(FAVS))); } catch(e){}
+}
+/* Stable-partition each group segment of a picker list: favourites first,
+   group labels and other rows (clear option, empty note) stay in place. */
+function sortFavRows(list, kind){
+  var children = Array.prototype.slice.call(list.children);
+  var isRow = function(el){ return el.classList.contains("dd-option") && !!el.getAttribute("data-favname"); };
+  var out = [], seg = null;
+  function flush(){
+    if (!seg) return;
+    var favs = seg.filter(function(r){ return isFav(kind, r.getAttribute("data-favname")); });
+    var rest = seg.filter(function(r){ return !isFav(kind, r.getAttribute("data-favname")); });
+    out.push.apply(out, favs.concat(rest));
+    seg = null;
+  }
+  children.forEach(function(el){
+    if (el.classList.contains("dd-group-label")){ flush(); out.push(el); seg = []; }
+    else if (isRow(el)){ if (!seg) seg = []; seg.push(el); }
+    else { flush(); out.push(el); }
+  });
+  flush();
+  out.forEach(function(el){ list.appendChild(el); });
+}
+function attachLongPress(el, fn){
+  var timer = null;
+  el.addEventListener("pointerdown", function(){
+    timer = setTimeout(function(){ el._lpSuppress = true; fn(); }, 550);
+  });
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+    el.addEventListener(ev, function(){ if (timer){ clearTimeout(timer); timer = null; } });
+  });
+}
+function makeSheetHead(title){
+  var head = document.createElement("div");
+  head.className = "sheet-head";
+  var h = document.createElement("h3");
+  h.textContent = title;
+  head.appendChild(h);
+  var x = document.createElement("button");
+  x.type = "button"; x.className = "sheet-close"; x.textContent = "✕";
+  x.setAttribute("aria-label", "Close picker");
+  x.addEventListener("click", function(){ closeDropdown(true); });
+  head.appendChild(x);
+  return head;
+}
+function makeSearch(panel, placeholder, ariaLabel){
+  var wrap = document.createElement("div");
+  wrap.className = "dd-search-wrap";
+  var search = document.createElement("input");
+  search.type = "search"; search.className = "dd-search";
+  search.placeholder = placeholder;
+  search.setAttribute("aria-label", ariaLabel);
+  search.addEventListener("input", function(){ filterPanel(panel, search.value); });
+  search.addEventListener("click", function(ev){ ev.stopPropagation(); });
+  wrap.appendChild(search);
+  return wrap;
+}
+/* One picker row: pastel portrait tile, name + sub, ✓ when selected,
+   and a ★/☆ favourite toggle. cfg: {kind, name, img, sub, search,
+   selected, disabled, badge, cost, tileIdx, onPick, onLongPress} */
+function makeOptionRow(cfg){
+  var row = document.createElement("div");
+  row.className = "dd-option";
+  row.setAttribute("role", "option");
+  row.setAttribute("aria-selected", cfg.selected ? "true" : "false");
+  row.setAttribute("data-search", cfg.search);
+  row.setAttribute("data-favname", cfg.name);
+  var main = document.createElement("button");
+  main.type = "button"; main.className = "dd-opt-main";
+  main.disabled = !!cfg.disabled;
+  main.setAttribute("aria-label", cfg.name);
+  var tile = document.createElement("span");
+  tile.className = "dd-tile t" + (cfg.tileIdx % 4);
+  var im = document.createElement("img");
+  im.src = cfg.img; im.alt = "";
+  tile.appendChild(im);
+  main.appendChild(tile);
+  var txt = document.createElement("span");
+  txt.className = "dd-opt-txt";
+  txt.innerHTML = "<span class='dd-opt-name'>" + esc(cfg.name) + "</span><span class='dd-opt-sub'>" + esc(cfg.sub) + "</span>";
+  main.appendChild(txt);
+  if (cfg.selected){
+    var chk = document.createElement("span");
+    chk.className = "dd-check"; chk.textContent = "✓";
+    main.appendChild(chk);
+  }
+  if (cfg.badge){
+    var b = document.createElement("span");
+    b.className = "dd-opt-badge"; b.textContent = cfg.badge;
+    main.appendChild(b);
+  } else if (cfg.cost){
+    var c = document.createElement("span");
+    c.className = "dd-opt-cost"; c.textContent = cfg.cost;
+    main.appendChild(c);
+  }
+  main.addEventListener("click", function(){
+    if (main._lpSuppress){ main._lpSuppress = false; return; }
+    cfg.onPick();
+  });
+  if (cfg.onLongPress) attachLongPress(main, cfg.onLongPress);
+  row.appendChild(main);
+  var fav = document.createElement("button");
+  fav.type = "button"; fav.className = "dd-fav";
+  var f = isFav(cfg.kind, cfg.name);
+  fav.textContent = f ? "★" : "☆";
+  fav.setAttribute("aria-pressed", f ? "true" : "false");
+  fav.setAttribute("aria-label", (f ? "Remove " : "Add ") + cfg.name + " " + (f ? "from" : "to") + " favourites");
+  fav.addEventListener("click", function(ev){
+    ev.stopPropagation();
+    toggleFav(cfg.kind, cfg.name);
+    var now = isFav(cfg.kind, cfg.name);
+    fav.textContent = now ? "★" : "☆";
+    fav.setAttribute("aria-pressed", now ? "true" : "false");
+    fav.setAttribute("aria-label", (now ? "Remove " : "Add ") + cfg.name + " " + (now ? "from" : "to") + " favourites");
+    var list = row.parentNode;
+    if (list) sortFavRows(list, cfg.kind);
+  });
+  row.appendChild(fav);
+  return row;
+}
+function syncScrim(){
+  var scrim = document.getElementById("scrim");
+  if (!scrim) return;
+  var drawer = document.getElementById("drawer");
+  var shop = document.getElementById("shop-modal");
+  var settings = document.getElementById("settings-panel");
+  var on = (typeof openPanel !== "undefined" && !!openPanel)
+    || (drawer && drawer.classList.contains("open"))
+    || (shop && !shop.hidden)
+    || (settings && !settings.hidden);
+  scrim.classList.toggle("on", on);
+}
+/* ---------- dark Deadlock-shop detail modals ---------- */
+function closeShop(){
+  document.getElementById("shop-modal").hidden = true;
+  syncScrim();
+}
+function openItemModal(name){
+  var it = ITEM_BY_NAME[name]; if (!it) return;
+  var cat = it[1], tier = it[2], cost = it[3];
+  var pips = "";
+  for (var i = 1; i <= 4; i++) pips += "<i class='" + (i <= tier ? "on" : "") + "'></i>";
+  var m = document.getElementById("shop-modal");
+  m.innerHTML = "<div class='shop-band cat-" + cat + "'></div>"
+    + "<div class='shop-head'><img class='shop-icon' src='" + itemImg(name) + "' alt=''>"
+    + "<div class='shop-titles'><div class='shop-cat cat-" + cat + "'>" + cat + "</div>"
+    + "<div class='shop-name'>" + esc(name) + "</div>"
+    + "<div class='shop-role'>Tier " + tier + " item</div></div>"
+    + "<button type='button' class='shop-close' aria-label='Close item details'>✕</button></div>"
+    + "<div class='shop-meta'><span class='tier-pips' aria-hidden='true'>" + pips + "</span>"
+    + "<span class='shop-tier-txt'>Tier " + tier + " of 4</span>"
+    + "<span class='shop-cost'>" + fmt(cost) + " souls</span></div>"
+    + "<p class='shop-desc'>" + esc(ITEM_DESCS[name] || (COUNTERS[name] ? COUNTERS[name].desc : "")) + "</p>";
+  m.hidden = false;
+  m.querySelector(".shop-close").addEventListener("click", closeShop);
+  syncScrim();
+}
+function openHeroModal(name){
+  var h = heroByName(name); if (!h) return;
+  var abs = ABILITIES[name] || [];
+  var html = "<div class='shop-head' style='padding-top:16px'><img class='shop-icon' src='" + heroImg(name) + "' alt=''>"
+    + "<div class='shop-titles'><div class='shop-name'>" + esc(name) + "</div>"
+    + "<div class='shop-role'>" + esc(h[1]) + " · " + esc(h[2]) + "</div></div>"
+    + "<button type='button' class='shop-close' aria-label='Close hero abilities'>✕</button></div>";
+  abs.forEach(function(a){
+    html += "<div class='ability-block'><div class='ability-head'><img class='ability-icon' src='" + a.icon + "' alt=''>"
+      + "<span class='ability-key'>" + esc(a.key) + "</span>"
+      + "<span class='ability-name'>" + esc(a.name) + "</span></div>"
+      + "<p class='ability-desc'>" + esc(a.desc) + "</p>"
+      + "<ul class='ability-tiers'>"
+      + a.tiers.map(function(t, i){ return "<li><span class='t-num'>T" + (i + 1) + "</span><span>" + esc(t) + "</span></li>"; }).join("")
+      + "</ul></div>";
+  });
+  var m = document.getElementById("shop-modal");
+  m.innerHTML = html;
+  m.hidden = false;
+  m.querySelector(".shop-close").addEventListener("click", closeShop);
+  syncScrim();
+}
+function wirePicks(container){
+  container.querySelectorAll("[data-item]").forEach(function(card){
+    var name = card.getAttribute("data-item");
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("title", "View " + name + " in the shop");
+    card.addEventListener("click", function(){ openItemModal(name); });
+    card.addEventListener("keydown", function(ev){ if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); openItemModal(name); } });
+    attachLongPress(card, function(){ openItemModal(name); });
+  });
+}
+
 
 /* ---------- shared dropdown plumbing ---------- */
 var openPanel = null, openTrigger = null, openWrap = null;
-function placePanel(trigger, panel){
-  var r = trigger.getBoundingClientRect();
-  var w = Math.min(Math.max(r.width, 272), window.innerWidth - 16);
-  panel.style.position = "fixed";
-  panel.style.width = w + "px";
-  panel.style.left = Math.min(Math.max(8, r.left), Math.max(8, window.innerWidth - w - 8)) + "px";
-  panel.style.top = (r.bottom + 6) + "px";
-  panel.style.maxHeight = Math.max(180, Math.min(360, window.innerHeight - r.bottom - 18)) + "px";
-}
 function closeDropdown(focusBack){
   if (!openPanel) return;
   openPanel.classList.remove("open");
@@ -1092,13 +1468,13 @@ function closeDropdown(focusBack){
   if (openWrap) openWrap.classList.remove("open");
   var t = openTrigger;
   openPanel = null; openTrigger = null; openWrap = null;
+  syncScrim();
   if (focusBack && t) t.focus();
 }
 function openDropdown(wrap, trigger, panel){
   var wasOpen = openPanel === panel;
   closeDropdown(false);
   if (wasOpen) return false;
-  placePanel(trigger, panel);
   panel.classList.add("open");
   trigger.setAttribute("aria-expanded","true");
   wrap.classList.add("open");
@@ -1109,6 +1485,7 @@ function openDropdown(wrap, trigger, panel){
     /* Auto-focus the search on mouse/trackpad devices only — on touch it would pop the keyboard up on every tap. */
     if (window.matchMedia && window.matchMedia("(pointer:fine)").matches) setTimeout(function(){ search.focus(); }, 0);
   }
+  syncScrim();
   return true;
 }
 document.addEventListener("click", function(ev){
@@ -1141,7 +1518,7 @@ function filterPanel(panel, query){
   }
   if (lastGroup) lastGroup.style.display = groupHasVisible ? "" : "none";
   var note = panel.querySelector(".dd-empty-note");
-  if (!note){ note = document.createElement("div"); note.className = "dd-empty-note"; note.textContent = "No items match that search."; list.appendChild(note); }
+  if (!note){ note = document.createElement("div"); note.className = "dd-empty-note"; note.textContent = panel.dataset.kind === "hero" ? "No heroes match that search." : "No items match that search."; list.appendChild(note); }
   note.style.display = anyVisible ? "none" : "";
 }
 
@@ -1166,14 +1543,22 @@ function renderHeroDropdown(side){
   }
   var panel = document.createElement("div");
   panel.className = "dd-panel";
+  panel.dataset.kind = "hero";
   panel.setAttribute("role","listbox");
   panel.setAttribute("aria-label", side==="enemy" ? "Enemy hero options" : "Your hero options");
+  panel.appendChild(makeSheetHead(side==="enemy" ? "Enemy hero" : "Your hero"));
+  var hint = document.createElement("p");
+  hint.className = "sheet-hint";
+  hint.textContent = "Long-press a portrait to view that hero's abilities.";
+  panel.appendChild(hint);
+  panel.appendChild(makeSearch(panel, "Search heroes…", "Search heroes"));
   var list = document.createElement("div");
   list.className = "dd-list";
   if (current){
     var clear = document.createElement("button");
     clear.type = "button";
     clear.className = "dd-option dd-clear-option";
+    clear.setAttribute("data-search","");
     clear.textContent = "✕ Clear hero selection";
     clear.addEventListener("click", function(){
       if (side==="enemy") state.enemyHero = null; else state.youHero = null;
@@ -1181,22 +1566,21 @@ function renderHeroDropdown(side){
     });
     list.appendChild(clear);
   }
-  HEROES.forEach(function(hero){
-    var o = document.createElement("button");
-    o.type = "button";
-    o.className = "dd-option";
-    o.setAttribute("role","option");
-    o.setAttribute("aria-selected", hero[0]===current ? "true" : "false");
-    o.innerHTML = "<img src='"+heroImg(hero[0])+"' alt=''>"
-      + "<span class='dd-opt-txt'><span class='dd-opt-name'>"+esc(hero[0])+"</span>"
-      + "<span class='dd-opt-sub'>"+esc(hero[1])+" · "+esc(hero[2])+"</span></span>";
-    o.addEventListener("click", function(){
-      if (side==="enemy") state.enemyHero = hero[0]; else state.youHero = hero[0];
-      closeDropdown(false); renderHeroDropdown(side); syncSide(side); recommend();
-    });
-    list.appendChild(o);
+  HEROES.forEach(function(hero, idx){
+    list.appendChild(makeOptionRow({
+      kind: "hero", name: hero[0], img: heroImg(hero[0]),
+      sub: hero[1] + " · " + hero[2],
+      search: (hero[0] + " " + hero[1] + " " + hero[2]).toLowerCase(),
+      selected: hero[0] === current, tileIdx: idx,
+      onPick: function(){
+        if (side==="enemy") state.enemyHero = hero[0]; else state.youHero = hero[0];
+        closeDropdown(false); renderHeroDropdown(side); syncSide(side); recommend();
+      },
+      onLongPress: function(){ openHeroModal(hero[0]); }
+    }));
   });
   panel.appendChild(list);
+  sortFavRows(list, "hero");
   trigger.addEventListener("click", function(){ openDropdown(wrap, trigger, panel); });
   wrap.appendChild(trigger);
   wrap.appendChild(panel);
@@ -1206,19 +1590,11 @@ function renderHeroDropdown(side){
 function buildSlotPanel(side, idx){
   var panel = document.createElement("div");
   panel.className = "dd-panel slot-panel";
+  panel.dataset.kind = "item";
   panel.setAttribute("role","listbox");
   panel.setAttribute("aria-label", "Items for slot " + (idx+1));
-  var searchWrap = document.createElement("div");
-  searchWrap.className = "dd-search-wrap";
-  var search = document.createElement("input");
-  search.type = "search";
-  search.className = "dd-search";
-  search.placeholder = "Search items…";
-  search.setAttribute("aria-label", "Search items for slot " + (idx+1));
-  search.addEventListener("input", function(){ filterPanel(panel, search.value); });
-  search.addEventListener("click", function(ev){ ev.stopPropagation(); });
-  searchWrap.appendChild(search);
-  panel.appendChild(searchWrap);
+  panel.appendChild(makeSheetHead("Slot " + (idx+1) + " — pick an item"));
+  panel.appendChild(makeSearch(panel, "Search items…", "Search items for slot " + (idx+1)));
   var list = document.createElement("div");
   list.className = "dd-list";
   var slots = slotsFor(side);
@@ -1236,27 +1612,23 @@ function buildSlotPanel(side, idx){
     label.className = "dd-group-label cat-" + cat;
     label.textContent = cat;
     list.appendChild(label);
-    ITEMS.forEach(function(it){
+    ITEMS.forEach(function(it, itemIdx){
       if (it[1] !== cat) return;
       var usedElsewhere = slots.indexOf(it[0]) !== -1 && current !== it[0];
-      var o = document.createElement("button");
-      o.type = "button";
-      o.className = "dd-option";
-      o.setAttribute("role","option");
-      o.setAttribute("aria-selected", current === it[0] ? "true" : "false");
-      o.setAttribute("data-search", (it[0] + " " + cat + " tier " + it[2]).toLowerCase());
-      o.disabled = usedElsewhere;
-      o.innerHTML = "<img src='"+itemImg(it[0])+"' alt=''>"
-        + "<span class='dd-opt-txt'><span class='dd-opt-name'>"+esc(it[0])+"</span>"
-        + "<span class='dd-opt-sub'>"+cat+" · Tier "+it[2]+"</span></span>"
-        + (usedElsewhere ? "<span class='dd-opt-badge'>In build</span>" : "<span class='dd-opt-cost'>"+fmt(it[3])+"</span>");
-      if (!usedElsewhere){
-        o.addEventListener("click", function(){ setSlotItem(side, idx, it[0]); });
-      }
-      list.appendChild(o);
+      list.appendChild(makeOptionRow({
+        kind: "item", name: it[0], img: itemImg(it[0]),
+        sub: cat + " · Tier " + it[2],
+        search: (it[0] + " " + cat + " tier " + it[2]).toLowerCase(),
+        selected: current === it[0], disabled: usedElsewhere,
+        badge: usedElsewhere ? "In build" : null,
+        cost: usedElsewhere ? null : fmt(it[3]),
+        tileIdx: itemIdx,
+        onPick: function(){ setSlotItem(side, idx, it[0]); }
+      }));
     });
   });
   panel.appendChild(list);
+  sortFavRows(list, "item");
   return panel;
 }
 function setSlotItem(side, idx, name){
@@ -1291,23 +1663,25 @@ function renderSlots(side){
       trigger.setAttribute("aria-expanded","false");
       if (name){
         var it = ITEM_BY_NAME[name];
-        trigger.className = "slot-trigger filled cat-" + (it ? it[1] : "");
+        trigger.className = "slot-trigger filled t" + (idx % 4);
         trigger.title = "Slot " + (idx+1) + ": " + name + " — tap to change";
         trigger.setAttribute("aria-label", "Slot " + (idx+1) + ": " + name + ". Open dropdown to change this item.");
         trigger.innerHTML = "<span class='slot-num'>Slot " + (idx+1) + "</span><img src='"+itemImg(name)+"' alt=''><span class='slot-name'>" + esc(name) + "</span><span class='slot-cost'>" + (it ? fmt(it[3]) : "") + "</span><span class='slot-caret' aria-hidden='true'>▾</span>";
       } else {
-        trigger.className = "slot-trigger empty";
+        trigger.className = "slot-trigger empty t" + (idx % 4);
         trigger.title = "Slot " + (idx+1) + ": empty — tap to pick an item";
         trigger.setAttribute("aria-label", "Slot " + (idx+1) + ": empty. Open dropdown to pick an item.");
-        trigger.innerHTML = "<span class='slot-num'>Slot " + (idx+1) + "</span><span class='slot-empty-txt'>Empty<br>Pick item ▾</span>";
+        trigger.innerHTML = "<span class='slot-num'>Slot " + (idx+1) + "</span><span class='slot-plus' aria-hidden='true'>+</span><span class='slot-empty-txt'>Pick item</span>";
       }
       /* The 156-item menu is built lazily on first tap, so the page doesn't
          create 24 full shop menus up front. */
       var panel = null;
       trigger.addEventListener("click", function(){
+        if (trigger._lpSuppress){ trigger._lpSuppress = false; return; }
         if (!panel){ panel = buildSlotPanel(side, idx); wrap.appendChild(panel); }
         openDropdown(wrap, trigger, panel);
       });
+      if (name) attachLongPress(trigger, function(){ openItemModal(name); });
       wrap.appendChild(trigger);
       grid.appendChild(wrap);
     })(i);
@@ -1394,14 +1768,22 @@ function renderQuickHeroDropdown(){
   }
   var panel = document.createElement("div");
   panel.className = "dd-panel";
+  panel.dataset.kind = "hero";
   panel.setAttribute("role","listbox");
   panel.setAttribute("aria-label","Enemy hero options (quick pick)");
+  panel.appendChild(makeSheetHead("Enemy hero"));
+  var hint = document.createElement("p");
+  hint.className = "sheet-hint";
+  hint.textContent = "Long-press a portrait to view that hero's abilities.";
+  panel.appendChild(hint);
+  panel.appendChild(makeSearch(panel, "Search heroes…", "Search heroes"));
   var list = document.createElement("div");
   list.className = "dd-list";
   if (current){
     var clear = document.createElement("button");
     clear.type = "button";
     clear.className = "dd-option dd-clear-option";
+    clear.setAttribute("data-search","");
     clear.textContent = "✕ Clear hero selection";
     clear.addEventListener("click", function(){
       quickState.hero = null;
@@ -1409,22 +1791,21 @@ function renderQuickHeroDropdown(){
     });
     list.appendChild(clear);
   }
-  HEROES.forEach(function(hero){
-    var o = document.createElement("button");
-    o.type = "button";
-    o.className = "dd-option";
-    o.setAttribute("role","option");
-    o.setAttribute("aria-selected", hero[0]===current ? "true" : "false");
-    o.innerHTML = "<img src='"+heroImg(hero[0])+"' alt=''>"
-      + "<span class='dd-opt-txt'><span class='dd-opt-name'>"+esc(hero[0])+"</span>"
-      + "<span class='dd-opt-sub'>"+esc(hero[1])+" · "+esc(hero[2])+"</span></span>";
-    o.addEventListener("click", function(){
-      quickState.hero = hero[0];
-      closeDropdown(false); renderQuickHeroDropdown(); syncQuickSide(); quickRecommend();
-    });
-    list.appendChild(o);
+  HEROES.forEach(function(hero, idx){
+    list.appendChild(makeOptionRow({
+      kind: "hero", name: hero[0], img: heroImg(hero[0]),
+      sub: hero[1] + " · " + hero[2],
+      search: (hero[0] + " " + hero[1] + " " + hero[2]).toLowerCase(),
+      selected: hero[0] === current, tileIdx: idx,
+      onPick: function(){
+        quickState.hero = hero[0];
+        closeDropdown(false); renderQuickHeroDropdown(); syncQuickSide(); quickRecommend();
+      },
+      onLongPress: function(){ openHeroModal(hero[0]); }
+    }));
   });
   panel.appendChild(list);
+  sortFavRows(list, "hero");
   trigger.addEventListener("click", function(){ openDropdown(wrap, trigger, panel); });
   wrap.appendChild(trigger);
   wrap.appendChild(panel);
@@ -1514,7 +1895,7 @@ function quickRecommend(){
     var shortlist = pickDiverse(pool, 4);
     var top = shortlist[0];
     var rest = shortlist.slice(1);
-    html += "<div class='top-pick'><div class='tp-label'>★ Buy this next"+(narrowed ? " — best "+TYPE_NAMES[quickState.youType]+" answer" : "")+"</div>"
+    html += "<div class='top-pick' data-item='"+esc(top.name)+"'><div class='tp-label'>★ Buy this next"+(narrowed ? " — best "+TYPE_NAMES[quickState.youType]+" answer" : "")+"</div>"
       + "<div class='pick-head'><img class='pick-img' src='"+itemImg(top.name)+"' alt=''><h3>"+top.name+"</h3></div>"
       + "<div class='meta-line'><span>"+top.c.cat+"</span><span>Tier "+top.c.tier+"</span><span>"+fmt(top.c.cost)+" souls</span><span>"+(top.c.deliver==="gun"?"Applied by your bullets":top.c.deliver==="spirit"?"Scales with your spirit":top.c.deliver==="active"?"Active item":"Passive")+"</span></div>"
       + "<p class='desc'>"+top.c.desc+"</p>"
@@ -1523,7 +1904,7 @@ function quickRecommend(){
       html += "<div class='note-box'>No strong <b>"+TYPE_NAMES[quickState.youType]+"</b> counter for this matchup — the pick above is the best answer overall. Switch your item type to “Not sure / any type” to see the full shortlist.</div>";
     }
     rest.forEach(function(r,i){
-      html += "<div class='alt'><div class='alt-head'><img class='alt-img' src='"+itemImg(r.name)+"' alt=''><h3>"+r.name+"</h3><span class='rank'>Also strong · #"+(i+2)+"</span></div>"
+      html += "<div class='alt' data-item='"+esc(r.name)+"'><div class='alt-head'><img class='alt-img' src='"+itemImg(r.name)+"' alt=''><h3>"+r.name+"</h3><span class='rank'>Also strong · #"+(i+2)+"</span></div>"
         + "<div class='meta-line'><span>"+r.c.cat+"</span><span>Tier "+r.c.tier+"</span><span>"+fmt(r.c.cost)+" souls</span></div>"
         + "<p class='desc'>"+r.c.desc+"</p>"
         + "<ul class='why'>"+r.why.slice(0,2).map(function(w){return "<li>"+w+"</li>";}).join("")+"</ul></div>";
@@ -1533,7 +1914,9 @@ function quickRecommend(){
     html += "<div class='note-box'><b>Stealth gap — stated plainly:</b> no reveal / true-sight counter-buy item was found in any pro source checked. Nothing above is sold as a reveal item.</div>";
   }
   html += "<div class='note-box'>Picks tagged <b>Pro rule</b> come from the validated pro rule set (sources in the footer). <b>Thin</b> picks rest on a single older source — verify in game.</div>";
+  html += "<p class='shop-hint'>Long-press a pick to see it in the shop.</p>";
   body.innerHTML = html;
+  wirePicks(body);
 }
 renderQuickHeroDropdown();
 syncQuickSide();
@@ -1544,10 +1927,15 @@ quickRecommend();
 /* ============ LAYOUT SWITCHER ============ */
 function setMode(mode){
   var quick = mode === "quick";
-  document.getElementById("full-mode").hidden = quick;
+  var patch = mode === "patch";
+  document.getElementById("full-mode").hidden = quick || patch;
   document.getElementById("quick-mode").hidden = !quick;
-  document.getElementById("mode-full-btn").setAttribute("aria-pressed", quick ? "false" : "true");
+  document.getElementById("patch-mode").hidden = !patch;
+  document.getElementById("mode-full-btn").setAttribute("aria-pressed", (!quick && !patch) ? "true" : "false");
   document.getElementById("mode-quick-btn").setAttribute("aria-pressed", quick ? "true" : "false");
+  document.getElementById("drawer-full").classList.toggle("active", !quick && !patch);
+  document.getElementById("drawer-quick").classList.toggle("active", quick);
+  document.getElementById("drawer-patch").classList.toggle("active", patch);
   closeDropdown(false);
 }
 document.getElementById("mode-full-btn").addEventListener("click", function(){ setMode("full"); });
@@ -1650,13 +2038,13 @@ function recommend(){
     var shortlist = pickDiverse([firstPick].concat(ranked.filter(function(r){ return r!==firstPick; })), 5);
     var top = shortlist[0];
     var rest = shortlist.slice(1);
-    html += "<div class='top-pick'><div class='tp-label'>★ Buy this next"+(state.budget && top.c.cost>state.budget ? " — over your stated budget, it's the save-up target":"")+"</div>"
+    html += "<div class='top-pick' data-item='"+esc(top.name)+"'><div class='tp-label'>★ Buy this next"+(state.budget && top.c.cost>state.budget ? " — over your stated budget, it's the save-up target":"")+"</div>"
       + "<div class='pick-head'><img class='pick-img' src='"+itemImg(top.name)+"' alt=''><h3>"+top.name+"</h3></div>"
       + "<div class='meta-line'><span>"+top.c.cat+"</span><span>Tier "+top.c.tier+"</span><span>"+fmt(top.c.cost)+" souls</span><span>"+(top.c.deliver==="gun"?"Applied by your bullets":top.c.deliver==="spirit"?"Scales with your spirit":"Active"===top.c.deliver||top.c.deliver==="active"?"Active item":"Passive")+"</span></div>"
       + "<p class='desc'>"+top.c.desc+"</p>"
       + "<ul class='why'>"+top.why.map(function(w){return "<li>"+w+"</li>";}).join("")+"</ul></div>";
     rest.forEach(function(r,i){
-      html += "<div class='alt'><div class='alt-head'><img class='alt-img' src='"+itemImg(r.name)+"' alt=''><h3>"+r.name+"</h3><span class='rank'>Also strong · #"+(i+2)+"</span></div>"
+      html += "<div class='alt' data-item='"+esc(r.name)+"'><div class='alt-head'><img class='alt-img' src='"+itemImg(r.name)+"' alt=''><h3>"+r.name+"</h3><span class='rank'>Also strong · #"+(i+2)+"</span></div>"
         + "<div class='meta-line'><span>"+r.c.cat+"</span><span>Tier "+r.c.tier+"</span><span>"+fmt(r.c.cost)+" souls</span></div>"
         + "<p class='desc'>"+r.c.desc+"</p>"
         + "<ul class='why'>"+r.why.slice(0,2).map(function(w){return "<li>"+w+"</li>";}).join("")+"</ul></div>";
@@ -1672,17 +2060,96 @@ function recommend(){
     html += "<div class='note-box'><b>Stealth gap — stated plainly:</b> no reveal / true-sight counter-buy item was found in any pro source checked (Handbook, Item Builder, Wiki, guides). Stealthed heroes are partially visible to close enemies, and taking damage reveals Haze for 1.5s — that's the whole answer the pros have. Nothing above is sold as a reveal item.</div>";
   }
   html += "<div class='note-box'><b>How the pros frame it:</b> core first — roughly 80% of your build stays core, with room for two or three counter slots; buy cheap lane counters (800/1,600) before the problem snowballs and Tier 3/4 ult answers before the Mid Boss fight (~18–20 min); one team answer per problem — five anti-heals or three Knockdowns waste slots. Picks tagged <b>Pro rule</b> come from the validated rule set in the footer; <b>Thin</b> ones rest on a single older source — verify in game.</div>";
+  html += "<p class='shop-hint'>Long-press a pick to see it in the shop.</p>";
   body.innerHTML = html;
+  wirePicks(body);
 }
-recommend();
-</script>
-
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('Service worker failed:', e); });
+/* ============ APP CHROME — drawer, settings, theme & accent ============ */
+var drawerEl = document.getElementById("drawer");
+function openDrawer(){
+  drawerEl.classList.add("prep");
+  void drawerEl.offsetWidth;
+  requestAnimationFrame(function(){ drawerEl.classList.add("open"); });
+  document.getElementById("menu-btn").setAttribute("aria-expanded","true");
+  syncScrim();
+}
+function closeDrawer(){
+  drawerEl.classList.remove("open");
+  document.getElementById("menu-btn").setAttribute("aria-expanded","false");
+  syncScrim();
+  setTimeout(function(){
+    if (!drawerEl.classList.contains("open")) drawerEl.classList.remove("prep");
+  }, 280);
+}
+function openSettings(){ document.getElementById("settings-panel").hidden = false; syncScrim(); }
+function closeSettings(){ document.getElementById("settings-panel").hidden = true; syncScrim(); }
+document.getElementById("menu-btn").addEventListener("click", openDrawer);
+document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+document.getElementById("scrim").addEventListener("click", function(){
+  closeDrawer(); closeDropdown(false); closeShop(); closeSettings();
+});
+document.getElementById("drawer-full").addEventListener("click", function(){
+  setMode("full"); closeDrawer(); window.scrollTo({ top: 0, behavior: "smooth" });
+});
+document.getElementById("drawer-quick").addEventListener("click", function(){
+  setMode("quick"); closeDrawer(); window.scrollTo({ top: 0, behavior: "smooth" });
+});
+document.getElementById("drawer-patch").addEventListener("click", function(){
+  setMode("patch"); closeDrawer(); window.scrollTo({ top: 0, behavior: "smooth" });
+});
+document.getElementById("drawer-settings").addEventListener("click", function(){
+  closeDrawer(); openSettings();
+});
+document.getElementById("settings-close").addEventListener("click", closeSettings);
+function applyTheme(mode){
+  if (mode === "dark" || mode === "light") document.documentElement.setAttribute("data-theme", mode);
+  else document.documentElement.removeAttribute("data-theme");
+  document.querySelectorAll("[data-theme-opt]").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-theme-opt") === mode ? "true" : "false");
   });
 }
+function applyAccent(id){
+  if (id) document.documentElement.setAttribute("data-accent", id);
+  else document.documentElement.removeAttribute("data-accent");
+  document.querySelectorAll("[data-accent-opt]").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-accent-opt") === (id || "") ? "true" : "false");
+  });
+}
+document.querySelectorAll("[data-theme-opt]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var mode = b.getAttribute("data-theme-opt");
+    try { localStorage.setItem("dcb-theme", mode); } catch(e){}
+    applyTheme(mode);
+  });
+});
+document.querySelectorAll("[data-accent-opt]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var id = b.getAttribute("data-accent-opt");
+    try { localStorage.setItem("dcb-accent", id); } catch(e){}
+    applyAccent(id);
+  });
+});
+(function initPrefs(){
+  var theme = "system", accent = "";
+  try {
+    theme = localStorage.getItem("dcb-theme") || "system";
+    accent = localStorage.getItem("dcb-accent") || "";
+  } catch(e){}
+  applyTheme(theme);
+  applyAccent(accent || null);
+})();
+/* Picked hero cards open that hero's ability card. */
+[["enemy-card","enemy"],["you-card","you"],["quick-card","quick"]].forEach(function(pair){
+  document.getElementById(pair[0]).addEventListener("click", function(){
+    var name = pair[1] === "quick" ? quickState.hero : (pair[1] === "enemy" ? state.enemyHero : state.youHero);
+    if (name) openHeroModal(name);
+  });
+});
+document.addEventListener("keydown", function(ev){
+  if (ev.key === "Escape"){ closeDrawer(); closeSettings(); closeShop(); }
+});
+
+recommend();
 </script>
 </body>
 </html>
